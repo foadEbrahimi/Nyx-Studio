@@ -46,7 +46,7 @@ export function LanguageSwitcher() {
       </button>
 
       {isOpen && (
-        <div className='absolute top-full mt-2 right-0 min-w-[140px] bg-popover/95 backdrop-blur-xl border border-border rounded-xl shadow-lg overflow-hidden z-50 animate-fade-in-scale'>
+        <div className='absolute top-full mt-2 left-0 rtl:right-0 min-w-[140px] bg-popover/95 backdrop-blur-xl border border-border rounded-xl shadow-lg overflow-hidden z-50 animate-fade-in-scale'>
           {languages.map(lang => (
             <button
               key={lang.code}
