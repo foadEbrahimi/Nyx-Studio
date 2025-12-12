@@ -1,16 +1,9 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { getIcon } from '@/lib/icon-map';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { Icon } from './icon';
 
 interface ServiceCardProps {
   id: string;
@@ -18,56 +11,63 @@ interface ServiceCardProps {
   iconName: string;
   title: string;
   description: string;
-  features: string[];
+  features?: string[];
 }
 
 export function ServiceCard({
-  id,
   slug,
   iconName,
   title,
   description,
   features,
 }: ServiceCardProps) {
-  const IconComponent = getIcon(iconName);
-
   return (
-    <Card
-      key={id}
-      id={id}
-      className='bg-card border-border group hover:border-accent/50 hover:shadow-xl hover:shadow-accent/10 transition-all duration-500'
-    >
-      <CardHeader>
-        <div className='mb-4 flex size-12 items-center justify-center rounded-lg bg-secondary border border-border group-hover:bg-accent/10 group-hover:border-accent/20 transition-colors'>
-          <IconComponent className='size-6 text-accent' />
+    <Link href={`/services/${slug}`} className='group'>
+      <div className='h-full p-6 border border-border rounded-xl bg-card hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300 flex flex-col'>
+        {/* Icon & Title */}
+        <div className='flex items-start justify-between mb-4'>
+          <Icon name={iconName} className='w-8 h-8 text-accent' />
         </div>
-        <CardTitle className='text-xl text-foreground group-hover:text-accent transition-colors'>
+
+        <h3 className='text-lg font-semibold text-foreground group-hover:text-accent transition-colors'>
           {title}
-        </CardTitle>
-        <CardDescription className='text-muted-foreground'>
-          {description}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ul className='space-y-3 mb-6'>
-          {features.map(feature => (
-            <li key={feature} className='flex items-start gap-3'>
-              <Check className='size-5 shrink-0 text-accent mt-0.5' />
-              <span className='text-sm text-muted-foreground'>{feature}</span>
-            </li>
-          ))}
-        </ul>
-        <Button
-          variant='outline'
-          asChild
-          className='w-full group/btn bg-transparent'
-        >
-          <Link href={`/services/${slug}`}>
-            Learn More
-            <ArrowRight className='ml-2 size-4 transition-transform group-hover/btn:translate-x-1' />
-          </Link>
-        </Button>
-      </CardContent>
-    </Card>
+        </h3>
+
+        {/* Description */}
+        <p className='mt-3 text-sm text-muted-foreground grow'>{description}</p>
+
+        {/* Features - Optional */}
+        {features && features.length > 0 && (
+          <div className='mt-4 pt-4 border-t border-border/50'>
+            <ul className='space-y-2'>
+              {features.slice(0, 3).map(feature => (
+                <li
+                  key={feature}
+                  className='text-xs text-muted-foreground flex items-center gap-2'
+                >
+                  <span className='size-1.5 rounded-full bg-accent' />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* View Details Button */}
+        <div className='mt-6 pt-4 border-t border-border/50'>
+          <Button
+            asChild
+            variant='outline'
+            size='sm'
+            className='w-full group/btn hover:bg-accent dark:hover:text-accent'
+          >
+            <span className='flex items-center justify-center gap-2'>
+              View Details
+              <ArrowRight className='w-4 h-4 transition-transform group-hover/btn:translate-x-1' />
+            </span>
+          </Button>
+        </div>
+      </div>
+    </Link>
   );
 }
