@@ -30,7 +30,7 @@ export function HeroSection() {
           </div>
 
           <h1
-            className={`text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl text-balance transition-all duration-1000 ease-out ${
+            className={`text-4xl font-black tracking-tight text-foreground sm:text-6xl lg:text-7xl text-balance transition-all duration-1000 ease-out ${
               isLoaded
                 ? 'opacity-100 translate-y-0'
                 : 'opacity-0 translate-y-12'

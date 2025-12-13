@@ -41,10 +41,6 @@
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Inter Fallback';
-  --font-serif: 'Playfair Display', serif; /* تیترها و هدرها */
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

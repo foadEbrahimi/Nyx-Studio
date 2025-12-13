@@ -166,7 +166,7 @@ export function Header() {
           <ThemeToggle variant='minimal' />
           <Button
             asChild
-            className='bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent/25'
+            className='bg-accent text-accent-foreground hover:bg-accent/90 shadow-2xl shadow-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/25'
           >
             <Link href='/contact'>Get a Demo</Link>
           </Button>
