@@ -37,6 +37,15 @@ export const projects = [
   },
   {
     id: 5,
+    name: 'Vapora',
+    category: 'E-commerce',
+    description:
+      'Vapora is a modern e-commerce platform showcasing a wide range of vaping and tobacco products, featuring a clean and interactive interface to enhance user experience.',
+    image: '/portfolio/project/vapora.png',
+    url: "https://vapora.vercel.app/"
+  },
+  {
+    id: 6,
     name: 'Deactive',
     category: 'Logo Design',
     description:
@@ -44,7 +53,7 @@ export const projects = [
     image: '/portfolio/logo/Deactive.jpg',
   },
   {
-    id: 6,
+    id: 7,
     name: 'Alone City',
     category: 'Logo Design',
     description:
@@ -52,7 +61,7 @@ export const projects = [
     image: '/portfolio/logo/alone-city.jpg',
   },
   {
-    id: 7,
+    id: 8,
     name: 'Detail House',
     category: 'Logo Design',
     description:
