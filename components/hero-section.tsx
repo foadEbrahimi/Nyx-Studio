@@ -15,7 +15,7 @@ export function HeroSection() {
 
   return (
     <section className='relative overflow-hidden min-h-screen flex items-center justify-center'>
-      <div className='mx-auto max-w-7xl px-6 lg:px-8 w-full pt-8'>
+      <div className='mx-auto max-w-7xl px-6 lg:px-8 w-full pt-20 lg:pt-8'>
         <div className='mx-auto max-w-3xl text-center'>
           {/* Badge with entrance animation */}
           <div
@@ -122,7 +122,7 @@ export function HeroSection() {
 
       {/* Scroll indicator */}
       <div
-        className={`absolute bottom-5 left-1/2 -translate-x-1/2 transition-all duration-700 ${
+        className={`absolute bottom-3 left-1/2 hidden sm:block -translate-x-1/2 transition-all duration-700 ${
           isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         }`}
         style={{ transitionDelay: '900ms' }}

@@ -1,74 +1,15 @@
 'use client';
+import { useMemo, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 import { CTASection } from '@/components/cta-section';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
-import { useScrollAnimation } from '@/hooks/use-scroll-animation';
-import Image from 'next/image';
-import { useMemo, useState } from 'react';
 
-const projects = [
-  {
-    id: 1,
-    name: 'Sweet Delights Bakery',
-    category: 'E-commerce',
-    description:
-      'Complete online store redesign with ordering system. Increased online orders by 180% within two months of launch.',
-    image: '/modern-bakery-website-mockup-dark-theme.jpg',
-    tags: ['E-commerce', 'Redesign', 'Mobile-first'],
-    results: '+180% online orders',
-  },
-  {
-    id: 2,
-    name: "Mike's Auto Repair",
-    category: 'Service Business',
-    description:
-      'Professional website with appointment booking system for a local auto repair shop that previously had no online presence.',
-    image: '/modern-auto-repair-website-mockup-dark-theme.jpg',
-    tags: ['New Website', 'Booking System', 'Local SEO'],
-    results: '+250% new customers',
-  },
-  {
-    id: 3,
-    name: 'Urban Style Boutique',
-    category: 'Fashion Retail',
-    description:
-      'Fashion e-commerce store with inventory management and customer accounts. Modern, fast-loading design.',
-    image: '/modern-fashion-boutique-website-mockup-dark-theme.jpg',
-    tags: ['E-commerce', 'Fashion', 'Inventory'],
-    results: '+320% online sales',
-  },
-  {
-    id: 4,
-    name: 'Green Thumb Nursery',
-    category: 'Retail',
-    description:
-      'Catalog website with plant care guides and seasonal promotions for a local garden center and nursery.',
-    image: '/modern-plant-nursery-website-mockup-dark-theme.jpg',
-    tags: ['Catalog', 'Content', 'Local Business'],
-    results: '+150% foot traffic',
-  },
-  {
-    id: 5,
-    name: "Bella's Hair Studio",
-    category: 'Beauty & Wellness',
-    description:
-      'Elegant website with online booking, service menu, and gallery for a high-end hair salon.',
-    image: '/modern-hair-salon-website-mockup-dark-theme.jpg',
-    tags: ['Booking', 'Gallery', 'Beauty'],
-    results: '+200% online bookings',
-  },
-  {
-    id: 6,
-    name: "Tony's Pizzeria",
-    category: 'Restaurant',
-    description:
-      'Restaurant website with online menu, ordering system, and delivery tracking for a family-owned pizzeria.',
-    image: '/modern-pizza-restaurant-website-mockup-dark-theme.jpg',
-    tags: ['Restaurant', 'Online Ordering', 'Menu'],
-    results: '+280% online orders',
-  },
-];
+import { projects } from '@/constants/projects';
+
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 function ProjectCard({
   project,
@@ -91,12 +32,13 @@ function ProjectCard({
     >
       <div className='group rounded-2xl overflow-hidden bg-card border border-border/50 hover:border-accent/30 transition-all duration-500 hover:shadow-lg hover:shadow-accent/5 flex flex-col h-full'>
         {/* Image */}
-        <div className='relative aspect-video overflow-hidden bg-secondary/50'>
+        {/* Image */}
+        <div className='relative h-72 overflow-hidden group'>
           <Image
-            src={project.image || '/placeholder.svg'}
+            src={project.image}
             alt={project.name}
             fill
-            className='object-cover group-hover:scale-105 transition-transform duration-500'
+            className='object-cover object-top px-10 transition-all duration-10000 group-hover:object-bottom'
           />
         </div>
 
@@ -113,36 +55,73 @@ function ProjectCard({
           </h3>
 
           {/* Description */}
-          <p className='mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-2 grow'>
+          <p className='mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-4 grow'>
             {project.description}
           </p>
 
-          {/* Tags - Minimal */}
-          <div className='mt-4 flex flex-wrap gap-1.5'>
-            {project.tags.slice(0, 2).map(tag => (
-              <span
-                key={tag}
-                className='text-xs bg-accent/10 text-accent px-2.5 py-1 rounded-full'
-              >
-                {tag}
-              </span>
-            ))}
-            {project.tags.length > 2 && (
-              <span className='text-xs bg-accent/10 text-accent/70 px-2.5 py-1 rounded-full'>
-                +{project.tags.length - 2}
-              </span>
-            )}
-          </div>
+          <Link
+            href={project.url || ''}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='flex items-center cursor-pointer justify-center mt-3 transition-opacity duration-300'
+          >
+            <span className='px-5 py-2 text-sm font-semibold text-accent hover:text-accent hover:bg-secondary rounded-full border dark:border-white/40 border-black/40 backdrop-blur-sm'>
+              View Project
+            </span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+function LogoProjectCard({
+  project,
+  index,
+}: {
+  project: (typeof projects)[0];
+  index: number;
+}) {
+  const { ref, isVisible } = useScrollAnimation<HTMLDivElement>({
+    threshold: 0.1,
+  });
 
-          {/* Results */}
-          <div className='mt-4 pt-4 border-t border-border/30'>
-            <p className='text-xs text-muted-foreground uppercase tracking-wider'>
-              Result
-            </p>
-            <p className='mt-1 text-base font-bold text-accent'>
-              {project.results}
-            </p>
-          </div>
+  return (
+    <div
+      ref={ref}
+      className={`transition-all duration-700 ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+      }`}
+      style={{ transitionDelay: isVisible ? `${(index % 2) * 150}ms` : '0ms' }}
+    >
+      <div className='group relative rounded-2xl overflow-hidden bg-card border border-border/50 hover:border-accent/40 transition-all duration-500 hover:shadow-xl hover:shadow-accent/10 flex flex-col h-full'>
+        {/* Logo Visual */}
+        <div className='relative h-72 bg-secondary/40 flex items-center justify-center overflow-hidden'>
+          <Image
+            src={project.image || '/placeholder.svg'}
+            alt={project.name}
+            fill
+            className='object-contain p-4 transition-transform duration-500 group-hover:scale-110'
+          />
+
+          <div className='absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
+        </div>
+
+        {/* Content */}
+        <div className='p-5 flex flex-col grow'>
+          {/* Category */}
+          <p className='text-xs font-semibold text-accent uppercase tracking-wider'>
+            {project.category}
+          </p>
+
+          {/* Brand Name */}
+          <h3 className='mt-2 text-lg font-bold text-foreground group-hover:text-accent transition-colors duration-300'>
+            {project.name}
+          </h3>
+
+          {/* Concept / Description */}
+          <p className='mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-4 grow'>
+            {project.description}
+          </p>
         </div>
       </div>
     </div>
@@ -215,13 +194,21 @@ export default function PortfolioPage() {
           <div className='mx-auto max-w-7xl px-6 lg:px-8'>
             {filteredProjects.length > 0 ? (
               <div className='grid gap-8 lg:grid-cols-3'>
-                {filteredProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    index={index}
-                  />
-                ))}
+                {filteredProjects.map((project, index) =>
+                  project.category === 'Logo Design' ? (
+                    <LogoProjectCard
+                      key={project.id}
+                      project={project}
+                      index={index}
+                    />
+                  ) : (
+                    <ProjectCard
+                      project={project}
+                      key={project.id}
+                      index={index}
+                    />
+                  )
+                )}
               </div>
             ) : (
               <div className='text-center py-12'>
