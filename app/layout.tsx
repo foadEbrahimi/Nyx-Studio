@@ -1,9 +1,10 @@
 import type React from 'react';
 import type { Metadata } from 'next';
-import { Inter, Geist_Mono } from 'next/font/google';
+import { Geist_Mono, Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
+
 import { ThemeProvider } from '@/components/theme-provider';
-import { LanguageProvider } from '@/components/language-provider';
+
 import './globals.css';
 
 const _inter = Inter({ subsets: ['latin'] });
@@ -22,7 +23,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' suppressHydrationWarning>
-      <body className='font-sans antialiased'>
+      <body className='font-sans antialiased relative'>
+        <div className='fixed inset-0 -z-20'>
+          <div className='absolute inset-0 bg-linear-to-b from-background/70 via-background/40 to-background/80' />
+          <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(218,164,91,0.08),transparent_70%)]' />
+        </div>
         <ThemeProvider>
           {/* <LanguageProvider>{children}</LanguageProvider> */}
           {children}

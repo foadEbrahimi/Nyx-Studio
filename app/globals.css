@@ -229,6 +229,11 @@ body {
   animation-delay: 600ms;
 }
 
+/* Always show scrollbar to prevent layout shift */
+html {
+  overflow-y: scroll;
+}
+
 /* Initial state for scroll animations */
 .scroll-animate {
   opacity: 0;

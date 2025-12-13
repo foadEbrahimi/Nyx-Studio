@@ -1,13 +1,14 @@
-import { Header } from '@/components/header';
-import { Footer } from '@/components/footer';
-import { HeroSection } from '@/components/hero-section';
-import { StatsSection } from '@/components/stats-section';
 import { BeforeAfterSection } from '@/components/before-after-section';
-import { HowItWorksSection } from '@/components/how-it-works-section';
-import { TestimonialsSection } from '@/components/testimonials-section';
-import { PricingSection } from '@/components/pricing-section';
-import { FAQSection } from '@/components/faq-section';
 import { CTASection } from '@/components/cta-section';
+import { FAQSection } from '@/components/faq-section';
+import { Footer } from '@/components/footer';
+import { Header } from '@/components/header';
+import { HeroSection } from '@/components/hero-section';
+import { HowItWorksSection } from '@/components/how-it-works-section';
+import { PricingSection } from '@/components/pricing-section';
+import { RequirementsSection } from '@/components/requirements-section';
+import { StatsSection } from '@/components/stats-section';
+import { TestimonialsSection } from '@/components/testimonials-section';
 
 export default function HomePage() {
   return (
@@ -27,6 +28,7 @@ export default function HomePage() {
         <HowItWorksSection />
         <TestimonialsSection />
         <PricingSection />
+        {/* <RequirementsSection /> */}
         <FAQSection />
         <CTASection />
       </main>

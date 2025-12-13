@@ -2,6 +2,7 @@ import { CTASection } from '@/components/cta-section';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { ServiceCard } from '@/components/service-card';
+import { ServiceCostCalculator } from '@/components/service-cost-calculator';
 import { servicesData } from '@/lib/services-data';
 
 const services = Object.values(servicesData).map(service => ({
@@ -51,6 +52,8 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        <ServiceCostCalculator />
 
         <CTASection />
       </main>

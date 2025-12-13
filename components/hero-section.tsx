@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Zap, Shield, Smartphone } from 'lucide-react';
+import { ArrowRight, Shield, Smartphone, Zap } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { AnimatedBackground } from './animated-background';
 
 export function HeroSection() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -16,12 +15,6 @@ export function HeroSection() {
 
   return (
     <section className='relative overflow-hidden min-h-screen flex items-center justify-center'>
-      <div className='absolute inset-0 -z-10'>
-        <AnimatedBackground />
-        <div className='absolute inset-0 bg-linear-to-b from-background/70 via-background/40 to-background/80' />
-        <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(218,164,91,0.08),transparent_70%)]' />
-      </div>
-
       <div className='mx-auto max-w-7xl px-6 lg:px-8 w-full pt-8'>
         <div className='mx-auto max-w-3xl text-center'>
           {/* Badge with entrance animation */}
