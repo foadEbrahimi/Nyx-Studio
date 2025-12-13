@@ -5,79 +5,46 @@
 
 /* Added light mode as default root, dark mode tokens for .dark class */
 :root {
-  --background: oklch(0.98 0.005 260);
-  --foreground: oklch(0.15 0.01 260);
+  --background: oklch(0.98 0.005 260); /* پس‌زمینه روشن */
+  --foreground: oklch(0.15 0.01 260); /* متن اصلی */
   --card: oklch(0.96 0.005 260);
   --card-foreground: oklch(0.15 0.01 260);
-  --popover: oklch(0.98 0.005 260);
-  --popover-foreground: oklch(0.15 0.01 260);
-  --primary: oklch(0.2 0.01 260);
+  --primary: oklch(42% 0.23 292); /* بنفش لوکس هماهنگ */
   --primary-foreground: oklch(0.98 0 0);
   --secondary: oklch(0.92 0.005 260);
   --secondary-foreground: oklch(0.2 0.01 260);
-  --muted: oklch(0.92 0.005 260);
-  --muted-foreground: oklch(0.45 0.01 260);
-  --accent: oklch(0.65 0.14 75);
+  --accent: oklch(42% 0.25 292); /* Accent بنفش تیره‌تر */
   --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.6 0.25 40); /* نارنجی/طلایی لوکس */
+  --destructive-foreground: oklch(0.05 0 0);
   --border: oklch(0.88 0.01 260);
   --input: oklch(0.92 0.005 260);
   --ring: oklch(0.65 0.14 75);
-  --chart-1: oklch(0.65 0.14 75);
-  --chart-2: oklch(0.6 0.12 180);
-  --chart-3: oklch(0.65 0.1 320);
-  --chart-4: oklch(0.7 0.15 85);
-  --chart-5: oklch(0.6 0.18 30);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.96 0.005 260);
-  --sidebar-foreground: oklch(0.15 0.01 260);
-  --sidebar-primary: oklch(0.65 0.14 75);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.92 0.005 260);
-  --sidebar-accent-foreground: oklch(0.2 0.01 260);
-  --sidebar-border: oklch(0.88 0.01 260);
-  --sidebar-ring: oklch(0.65 0.14 75);
 }
 
 .dark {
-  --background: oklch(0.13 0.005 260);
-  --foreground: oklch(0.98 0 0);
+  --background: oklch(0.13 0.005 260); /* مشکی تیره */
+  --foreground: oklch(0.98 0 0); /* متن روشن */
   --card: oklch(0.16 0.005 260);
   --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.16 0.005 260);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.98 0 0);
-  --primary-foreground: oklch(0.13 0.005 260);
+  --primary: oklch(42.865% 0.23 292.583); /* بنفش لوکس */
+  --primary-foreground: oklch(0.98 0 0);
   --secondary: oklch(0.22 0.005 260);
   --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.75 0.12 75);
-  --accent-foreground: oklch(0.15 0.02 75);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
+  --accent: oklch(42.865% 0.25 292.583); /* Accent کمی اشباع بیشتر */
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.6 0.25 40); /* نارنجی/طلایی لوکس */
+  --destructive-foreground: oklch(0.05 0 0);
   --border: oklch(0.28 0.01 260);
   --input: oklch(0.22 0.01 260);
   --ring: oklch(0.75 0.12 75);
-  --chart-1: oklch(0.75 0.12 75);
-  --chart-2: oklch(0.7 0.12 180);
-  --chart-3: oklch(0.75 0.1 320);
-  --chart-4: oklch(0.8 0.15 85);
-  --chart-5: oklch(0.7 0.18 30);
-  --sidebar: oklch(0.16 0.005 260);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.75 0.12 75);
-  --sidebar-primary-foreground: oklch(0.15 0.02 75);
-  --sidebar-accent: oklch(0.22 0.01 260);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.28 0.01 260);
-  --sidebar-ring: oklch(0.75 0.12 75);
 }
 
 @theme inline {
   --font-sans: 'Inter', 'Inter Fallback';
+  --font-serif: 'Playfair Display', serif; /* تیترها و هدرها */
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
