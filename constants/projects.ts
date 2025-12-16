@@ -68,4 +68,13 @@ export const projects = [
       'Automotive detailing brand identity designed for a premium car care and zero-wash service, focusing on cleanliness, precision, and high-end vehicle presentation.',
     image: '/portfolio/logo/detail-house.jpg',
   },
+  {
+    id: 9,
+    name: 'Cludy',
+    category: 'Logo Design',
+    description:
+      'Cludy is a modern cloud-inspired brand identity created to represent a professional digital team, focused on building reliable, scalable, and future-ready solutions for modern businesses.',
+    image: '/portfolio/logo/cludy.jpg',
+  },
+
 ];
