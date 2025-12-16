@@ -23,11 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' suppressHydrationWarning>
-      <body className={`antialiased relative ${_geistMono.className}`}>
-        <div className='fixed inset-0 -z-20'>
-          <div className='absolute inset-0 bg-linear-to-b from-background/70 via-background/40 to-background/80' />
-          <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(218,164,91,0.08),transparent_70%)]' />
-        </div>
+      <body className={`antialiased ${_geistMono.className}`}>
         <ThemeProvider>
           {/* <LanguageProvider>{children}</LanguageProvider> */}
           {children}

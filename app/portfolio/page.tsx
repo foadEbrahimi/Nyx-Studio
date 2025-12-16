@@ -65,7 +65,7 @@ function ProjectCard({
             rel='noopener noreferrer'
             className='flex items-center cursor-pointer justify-center mt-3 transition-opacity duration-300'
           >
-            <span className='px-5 py-2 text-sm font-semibold text-accent hover:text-accent hover:bg-secondary rounded-full border dark:border-white/40 border-black/40 backdrop-blur-sm'>
+            <span className='px-5 py-2 text-sm font-semibold text-accent hover:text-accent hover:bg-secondary rounded-full border border-white/40 not-dark:border-black/40 backdrop-blur-sm'>
               View Project
             </span>
           </Link>
