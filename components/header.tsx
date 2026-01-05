@@ -6,6 +6,9 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ThemeToggle } from './theme-toggle';
+import Image from 'next/image';
+
+import logo from '../public/logo4.png';
 
 const serviceLinks = [
   { name: 'Website Design', href: '/services/web-design', icon: 'palette' },
@@ -78,9 +81,10 @@ export function Header() {
       <nav className='flex items-center justify-between px-4 py-3 lg:px-6'>
         <div className='flex lg:flex-1'>
           <Link href='/' className='-m-1.5 p-1.5 group'>
-            <span className='text-xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent'>
+            {/* <span className='text-xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent'>
               Nyx-Studio<span className='text-accent'>.</span>
-            </span>
+            </span> */}
+            <Image src={logo} className='w-16' alt='' />
           </Link>
         </div>
 
@@ -163,7 +167,7 @@ export function Header() {
         </div>
 
         <div className='hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-3'>
-          <ThemeToggle variant='minimal' />
+          {/* <ThemeToggle variant='minimal' /> */}
           <Button
             asChild
             className='bg-accent text-accent-foreground hover:bg-accent/90 shadow-2xl shadow-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/25'
@@ -232,9 +236,9 @@ export function Header() {
                 {item.name}
               </Link>
             ))}
-            <div className='flex items-center gap-3 pt-4 border-t border-border/50 mt-4'>
+            {/* <div className='flex items-center gap-3 pt-4 border-t border-border/50 mt-4'>
               <ThemeToggle variant='tabs' />
-            </div>
+            </div> */}
             <Button
               asChild
               className='mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/90'

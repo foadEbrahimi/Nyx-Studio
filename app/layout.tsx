@@ -24,10 +24,10 @@ export default function RootLayout({
   return (
     <html lang='en' suppressHydrationWarning>
       <body className={`antialiased ${_geistMono.className}`}>
-        <ThemeProvider>
-          {/* <LanguageProvider>{children}</LanguageProvider> */}
-          {children}
-        </ThemeProvider>
+        {/* <ThemeProvider> */}
+        {/* <LanguageProvider>{children}</LanguageProvider> */}
+        {children}
+        {/* </ThemeProvider> */}
         <Analytics />
       </body>
     </html>
