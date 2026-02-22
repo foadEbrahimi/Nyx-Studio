@@ -1,22 +1,22 @@
 'use client';
 
+import { Instagram, Linkedin, Twitter } from 'lucide-react';
 import Link from 'next/link';
-import { Instagram, Twitter, Linkedin } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 
 export function Footer() {
   const navigation = {
     main: [
-      { name: 'خدمات', href: '/fa/services' },
-      { name: 'نمونه کارها', href: '/fa/portfolio' },
-      { name: 'درباره ما', href: '/fa/about' },
-      { name: 'تماس با ما', href: '/fa/contact' },
+      { name: 'خدمات', href: '/services' },
+      { name: 'نمونه کارها', href: '/portfolio' },
+      { name: 'درباره ما', href: '/about' },
+      { name: 'تماس با ما', href: '/contact' },
     ],
     services: [
-      { name: 'طراحی سایت', href: '/fa/services#design' },
-      { name: 'بازطراحی سایت', href: '/fa/services#redesign' },
-      { name: 'راه‌اندازی فروشگاه آنلاین', href: '/fa/services#ecommerce' },
-      { name: 'نگهداری و پشتیبانی', href: '/fa/services#maintenance' },
+      { name: 'طراحی سایت', href: '/services#design' },
+      { name: 'بازطراحی سایت', href: '/services#redesign' },
+      { name: 'راه‌اندازی فروشگاه آنلاین', href: '/services#ecommerce' },
+      { name: 'نگهداری و پشتیبانی', href: '/services#maintenance' },
     ],
     social: [
       { name: 'اینستاگرام', href: '#', icon: Instagram },

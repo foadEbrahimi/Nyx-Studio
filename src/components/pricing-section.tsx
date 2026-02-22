@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from '@/components/ui/card';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { Check, Sparkles } from 'lucide-react';
@@ -150,7 +150,7 @@ export function PricingSection() {
                   }`}
                   variant={plan.popular ? 'default' : 'outline'}
                 >
-                  <Link href='/fa/contact'>شروع پروژه</Link>
+                  <Link href='/contact'>شروع پروژه</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -166,7 +166,7 @@ export function PricingSection() {
           <p className='text-sm text-muted-foreground'>
             دنبال راه‌حل اختصاصی هستید؟{' '}
             <Link
-              href='/fa/contact'
+              href='/contact'
               className='text-accent hover:underline hover:text-accent/80 transition-colors'
             >
               قیمت سفارشی بگیرید

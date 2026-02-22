@@ -17,7 +17,7 @@ export function CTASection() {
           <div className='mt-10'>
             <Button size='lg' asChild className='group'>
               <Link
-                href='/fa/contact'
+                href='/contact'
                 className='flex items-center justify-center gap-2'
               >
                 دریافت نمونه رایگان

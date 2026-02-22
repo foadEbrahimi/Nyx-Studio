@@ -123,7 +123,7 @@ export function ServicePageTemplate({ service }: { service: ServiceData }) {
               {/* دکمه‌های CTA */}
               <div className='mt-10 flex flex-col sm:flex-row gap-4 justify-center'>
                 <Button size='lg' asChild className='group'>
-                  <Link href='/fa/contact'>
+                  <Link href='/contact'>
                     شروع کنید
                     <ArrowRight className='ml-2 size-4 transition-transform group-hover:translate-x-1' />
                   </Link>
@@ -236,7 +236,7 @@ export function ServicePageTemplate({ service }: { service: ServiceData }) {
 
             <div className='mt-12 text-center'>
               <Button variant='outline' size='lg' asChild>
-                <Link href='/fa/portfolio'>
+                <Link href='/portfolio'>
                   مشاهده همه پروژه‌ها
                   <ArrowRight className='ml-2 size-4' />
                 </Link>
@@ -259,13 +259,13 @@ export function ServicePageTemplate({ service }: { service: ServiceData }) {
 
               <div className='mt-10 flex flex-col sm:flex-row gap-4 justify-center'>
                 <Button size='lg' asChild className='group'>
-                  <Link href='/fa/contact'>
+                  <Link href='/contact'>
                     درخواست مشاوره رایگان
                     <ArrowRight className='ml-2 size-4 transition-transform group-hover:translate-x-1' />
                   </Link>
                 </Button>
                 <Button size='lg' variant='outline' asChild>
-                  <Link href='/fa/services'>مشاهده همه خدمات</Link>
+                  <Link href='/services'>مشاهده همه خدمات</Link>
                 </Button>
               </div>
             </div>
