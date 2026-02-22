@@ -5,7 +5,6 @@ import type React from 'react';
 import localFont from 'next/font/local';
 
 import './globals.css';
-import { LangProvider } from './_provider/LangContext';
 
 const _lora = Lora({ subsets: ['latin'] });
 const _geistMono = Geist_Mono({ subsets: ['cyrillic'] });
@@ -24,19 +23,15 @@ export const metadata: Metadata = {
 
 export default async function LocaleLayout({
   children,
-  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
 }>) {
-  const { locale } = await params;
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html dir='rtl' suppressHydrationWarning>
       <body
-        dir={locale === 'fa' ? 'rtl' : 'ltr'}
         className={`antialiased ${_geistMono.className} ${ArtinFont.className}`}
       >
-        <LangProvider initialLang={locale}>{children}</LangProvider>
+        {children}
         <Analytics />
       </body>
     </html>

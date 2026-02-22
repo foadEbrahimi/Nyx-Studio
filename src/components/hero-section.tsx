@@ -1,13 +1,12 @@
 'use client';
 
-import { useLang } from '@/app/[locale]/_provider/LangContext';
+import { useLang } from '@/app/_provider/LangContext';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 export function HeroSection() {
-  const { lang } = useLang();
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -71,7 +70,7 @@ export function HeroSection() {
               className='group bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-300'
             >
               <Link
-                href={`/${lang}/contact`}
+                href={`/contact`}
                 className='flex items-center font-semibold'
               >
                 دریافت مشاوره رایگان
@@ -85,7 +84,7 @@ export function HeroSection() {
               asChild
               className='border-accent/30 hover:border-accent hover:bg-accent/5 transition-all duration-300'
             >
-              <Link href={`/${lang}/portfolio`}>مشاهده نمونه‌کارها</Link>
+              <Link href={`/portfolio`}>مشاهده نمونه‌کارها</Link>
             </Button>
           </div>
 

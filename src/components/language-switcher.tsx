@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useLang } from '@/app/_provider/LangContext';
 import { ChevronDown, Globe } from 'lucide-react';
-import { useLang } from '@/app/[locale]/_provider/LangContext';
-import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 
 const languages = [
   { code: 'fa', name: 'Persian', flag: '🇮🇷' },
@@ -15,7 +15,6 @@ export function LanguageSwitcher() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const { lang } = useLang();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 

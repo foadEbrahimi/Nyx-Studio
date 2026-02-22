@@ -1,11 +1,5 @@
 'use client';
-import {
-  CheckCircle,
-  Clock,
-  Mail,
-  MessageSquare,
-  Send,
-} from 'lucide-react';
+import { CheckCircle, Clock, Mail, MessageSquare, Send } from 'lucide-react';
 import type React from 'react';
 import { useState } from 'react';
 
@@ -27,13 +21,7 @@ const contactMethods = [
     value: 'nyxStudio.team@proton.me',
     href: 'mailto:nyxStudio.team@proton.me',
   },
-  {
-    icon: MessageSquare,
-    title: 'تلگرام',
-    description: 'سؤالات سریع؟ به ما پیام دهید',
-    value: 9388721653,
-    href: 'https://t.me/9388721653', // لینک تلگرام
-  },
+
   {
     icon: Clock,
     title: 'زمان پاسخ‌دهی',
@@ -108,7 +96,8 @@ export default function ContactPage() {
                         متشکریم!
                       </h3>
                       <p className='mt-2 text-muted-foreground'>
-                        پیام شما دریافت شد و ظرف ۲۴ ساعت با شما تماس خواهیم گرفت.
+                        پیام شما دریافت شد و ظرف ۲۴ ساعت با شما تماس خواهیم
+                        گرفت.
                       </p>
                     </div>
                   ) : (
@@ -289,7 +278,9 @@ export default function ContactPage() {
                             {method.value}
                           </a>
                         ) : (
-                          <p className='mt-2 text-sm text-accent'>{method.value}</p>
+                          <p className='mt-2 text-sm text-accent'>
+                            {method.value}
+                          </p>
                         )}
                       </CardContent>
                     </Card>
@@ -317,7 +308,8 @@ export default function ContactPage() {
                           چه مدت طول می‌کشد؟
                         </p>
                         <p className='mt-1 text-sm text-muted-foreground'>
-                          اکثر پروژه‌ها ظرف ۲ تا ۳ هفته پس از تأیید تکمیل می‌شوند.
+                          اکثر پروژه‌ها ظرف ۲ تا ۳ هفته پس از تأیید تکمیل
+                          می‌شوند.
                         </p>
                       </div>
                       <div className='group cursor-default'>
@@ -325,7 +317,9 @@ export default function ContactPage() {
                           آیا باید محتوا ارائه دهم؟
                         </p>
                         <p className='mt-1 text-sm text-muted-foreground'>
-                          ما می‌توانیم با محتویات موجود شما کار کنیم یا در صورت نیاز محتوا ایجاد کنیم که ممکن است هزینه اضافی داشته باشد.
+                          ما می‌توانیم با محتویات موجود شما کار کنیم یا در صورت
+                          نیاز محتوا ایجاد کنیم که ممکن است هزینه اضافی داشته
+                          باشد.
                         </p>
                       </div>
                     </div>

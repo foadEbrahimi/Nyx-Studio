@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
-import { useLang } from '@/app/[locale]/_provider/LangContext';
+import { useLang } from '@/app/_provider/LangContext';
 import en from '@/messages/en.json';
 import fa from '@/messages/fa.json';
+import { useCallback, useEffect, useState } from 'react';
 
 // Type برای پشتیبانی از nested keys
 type NestedKeyOf<T> = T extends object
@@ -17,7 +17,6 @@ type NestedKeyOf<T> = T extends object
 type MessagesType = typeof en;
 
 export function useTranslation() {
-  const { lang } = useLang();
   const [messages, setMessages] = useState<MessagesType>(
     lang === 'fa' ? fa : en,
   );
@@ -36,9 +35,7 @@ export function useTranslation() {
         if (result && typeof result === 'object' && k in result) {
           result = result[k];
         } else {
-          console.warn(
-            `Missing translation key: "${key}" for language "${lang}"`,
-          );
+          console.warn(`Missing translation key: "${key}" for language " "`);
           return key; // اگر پیدا نشد، خود کلید را برگردان
         }
       }

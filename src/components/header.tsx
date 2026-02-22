@@ -8,8 +8,6 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 import logo from '../../public/logo4.png';
-import { useLang } from '@/app/[locale]/_provider/LangContext';
-import { LanguageSwitcher } from '@/components/language-switcher';
 
 const serviceLinks = [
   { name: 'طراحی وبسایت', href: '/services/web-design', icon: 'palette' },
@@ -37,12 +35,11 @@ const serviceLinks = [
 const navigation = [
   { name: 'نمونه‌کارها', href: 'portfolio' },
   { name: 'تعرفه‌ها', href: '#pricing' },
-  { name: 'وبلاگ', href: 'blog' },
+  // { name: 'وبلاگ', href: 'blog' },
   { name: 'درباره ما', href: 'about' },
   { name: 'تماس با ما', href: 'contact' },
 ];
 export default function Header() {
-  const { lang } = useLang();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -80,7 +77,7 @@ export default function Header() {
     >
       <nav className='flex items-center justify-between px-4 py-3 lg:px-6'>
         <div className='flex lg:flex-1'>
-          <Link href={`/${lang}`} className='-m-1.5 p-1.5 group'>
+          <Link href={`/ `} className='-m-1.5 p-1.5 group'>
             {/* <span className='text-xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent'>
               Nyx-Studio<span className='text-accent'>.</span>
             </span> */}
@@ -129,7 +126,7 @@ export default function Header() {
             >
               <div className='p-2'>
                 <Link
-                  href={`/${lang}/services`}
+                  href={`/services`}
                   onClick={() => setServicesOpen(false)}
                   className='flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-foreground hover:bg-accent/10 hover:text-accent transition-colors'
                 >
@@ -138,7 +135,7 @@ export default function Header() {
                 <div className='h-px bg-border my-2' />
                 {serviceLinks.map(service => {
                   const IconComponent = getIcon(service.icon);
-                  const href = `/${lang}${service.href}`;
+                  const href = `/ ${service.href}`;
 
                   return (
                     <Link
@@ -159,7 +156,7 @@ export default function Header() {
           {navigation.map(item => (
             <Link
               key={item.name}
-              href={`/${lang}/${item.href}`}
+              href={`/${item.href}`}
               className='relative font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground group py-1'
             >
               {item.name}
@@ -175,7 +172,7 @@ export default function Header() {
             asChild
             className='bg-accent text-accent-foreground hover:bg-accent/90 shadow-2xl shadow-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/25'
           >
-            <Link href={`/${lang}/contact`}>دریافت مشاوره رایگان</Link>
+            <Link href={`/contact`}>دریافت مشاوره رایگان</Link>
           </Button>
         </div>
       </nav>
