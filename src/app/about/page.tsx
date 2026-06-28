@@ -5,6 +5,7 @@ import { Footer } from '@/components/footer';
 import Header from '@/components/header';
 import { Card, CardContent } from '@/components/ui/card';
 import { Eye, Heart, Users, Zap } from 'lucide-react';
+import Image from 'next/image';
 
 const values = [
   {
@@ -187,6 +188,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <Image src={''} alt='' placeholder='blur' />
 
         {/* چرا وجود داریم */}
         <section className='bg-card border-y border-border py-20 lg:py-32'>

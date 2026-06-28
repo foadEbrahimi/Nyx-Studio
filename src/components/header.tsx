@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
-import logo from '../../public/logo4.png';
+import logo from '../../public/logo1.png';
 
 const serviceLinks = [
   { name: 'طراحی وبسایت', href: '/services/web-design', icon: 'palette' },
@@ -167,7 +167,6 @@ export default function Header() {
 
         <div className='hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-3'>
           {/* <ThemeToggle variant='minimal' /> */}
-          {/* <LanguageSwitcher /> */}
           <Button
             asChild
             className='bg-accent text-accent-foreground hover:bg-accent/90 shadow-2xl shadow-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/25'

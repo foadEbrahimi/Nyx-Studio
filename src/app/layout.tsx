@@ -16,18 +16,18 @@ const ArtinFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'Nyx Studios | Modern Websites for Local Businesses',
+  title: 'Nyx Studios | وبسایت‌های مدرن برای کسب‌وکارهای محلی',
   description:
-    'A small but powerful startup helping local shops and small businesses get modern, professional websites that increase sales and visibility.',
+    'یک استارتاپ کوچک اما قدرتمند که به فروشگاه‌ها و کسب‌وکارهای کوچک کمک می‌کند وبسایت‌های مدرن و حرفه‌ای داشته باشند.',
 };
 
-export default async function LocaleLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html dir='rtl' suppressHydrationWarning>
+    <html dir='rtl'>
       <body
         className={`antialiased ${_geistMono.className} ${ArtinFont.className}`}
       >
