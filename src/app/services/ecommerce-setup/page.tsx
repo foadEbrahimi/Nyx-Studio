@@ -1,5 +1,4 @@
 import { ServicePageTemplate } from '@/components/service-page-template';
-import { servicesData } from '@/lib/services-data';
 
 export const metadata = {
   title: 'E-commerce Setup Services | Nyx-Studio',
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function EcommerceSetupPage() {
-  return <ServicePageTemplate service={servicesData.ecommerce} />;
+  return <ServicePageTemplate serviceKey='ecommerce' />;
 }

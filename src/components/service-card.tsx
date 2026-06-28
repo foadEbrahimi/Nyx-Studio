@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Icon } from './icon';
+import { useLang } from '@/app/[locale]/_provider/LangContext';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface ServiceCardProps {
-  id: string;
   slug: string;
   iconName: string;
   title: string;
@@ -21,10 +22,12 @@ export function ServiceCard({
   description,
   features,
 }: ServiceCardProps) {
+  const { lang } = useLang();
+  const t = useTranslation();
+
   return (
-    <Link href={`/services/${slug}`} className='group'>
+    <Link href={`/${lang}/services/${slug}`} className='group'>
       <div className='h-full p-6 border border-border rounded-xl bg-card hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300 flex flex-col'>
-        {/* Icon & Title */}
         <div className='flex items-start justify-between mb-4'>
           <Icon name={iconName} className='w-8 h-8 text-accent' />
         </div>
@@ -33,10 +36,8 @@ export function ServiceCard({
           {title}
         </h3>
 
-        {/* Description */}
         <p className='mt-3 text-sm text-muted-foreground grow'>{description}</p>
 
-        {/* Features - Optional */}
         {features && features.length > 0 && (
           <div className='mt-4 pt-4 border-t border-border/50'>
             <ul className='space-y-2'>
@@ -53,7 +54,6 @@ export function ServiceCard({
           </div>
         )}
 
-        {/* View Details Button */}
         <div className='mt-6 pt-4 border-t border-border/50'>
           <Button
             asChild
@@ -62,7 +62,7 @@ export function ServiceCard({
             className='w-full group/btn hover:bg-accent dark:hover:text-accent'
           >
             <span className='flex items-center justify-center gap-2'>
-              جزئیات
+              {t('SERVICE_CARD.DETAILS')}
               <ArrowLeft className='w-4 h-4 transition-transform group-hover/btn:translate-x-1' />
             </span>
           </Button>

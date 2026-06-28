@@ -1,23 +1,33 @@
-const stats = [
-  {
-    value: '50+',
-    label: 'وبسایت طراحی‌شده',
-    description: 'برای کسب‌وکارهای محلی',
-  },
-  { value: '98%', label: 'رضایت مشتریان', description: 'مشتریان خوشحال' },
-  {
-    value: '۲ هفته',
-    label: 'میانگین زمان تحویل',
-    description: 'از شروع تا راه‌اندازی',
-  },
-  {
-    value: '۳ برابر',
-    label: 'افزایش مشتری',
-    description: 'طبق گزارش کارفرماها',
-  },
-];
+'use client';
+
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function StatsSection() {
+  const t = useTranslation();
+
+  const stats = [
+    {
+      value: '50+',
+      label: t('STATS.WEBSITES'),
+      description: t('STATS.WEBSITES_DESC'),
+    },
+    {
+      value: '98%',
+      label: t('STATS.SATISFACTION'),
+      description: t('STATS.SATISFACTION_DESC'),
+    },
+    {
+      value: t('STATS.DELIVERY'),
+      label: 'Delivery Time',
+      description: t('STATS.DELIVERY_DESC'),
+    },
+    {
+      value: t('STATS.GROWTH'),
+      label: 'Customer Growth',
+      description: t('STATS.GROWTH_DESC'),
+    },
+  ];
+
   return (
     <section className='border-y border-border bg-card'>
       <div className='mx-auto max-w-7xl px-6 py-16 lg:px-8'>

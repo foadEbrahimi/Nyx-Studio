@@ -12,39 +12,44 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
-
-const contactMethods = [
-  {
-    icon: Mail,
-    title: 'ایمیل',
-    description: 'هر زمان می‌توانید برای ما ایمیل ارسال کنید',
-    value: 'nyxStudio.team@proton.me',
-    href: 'mailto:nyxStudio.team@proton.me',
-  },
-
-  {
-    icon: Clock,
-    title: 'زمان پاسخ‌دهی',
-    description: 'معمولاً ظرف',
-    value: '۲۴ ساعت',
-    href: null,
-  },
-];
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function ContactPage() {
+  const t = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const { ref: formRef, isVisible: formVisible } =
     useScrollAnimation<HTMLDivElement>({ threshold: 0.1 });
 
+  const contactMethods = [
+    {
+      icon: Mail,
+      title: t('CONTACT.EMAIL_TITLE'),
+      description: t('CONTACT.EMAIL_DESC'),
+      value: 'nyxStudio.team@proton.me',
+      href: 'mailto:nyxStudio.team@proton.me',
+    },
+    {
+      icon: MessageSquare,
+      title: t('CONTACT.TELEGRAM_TITLE'),
+      description: t('CONTACT.TELEGRAM_DESC'),
+      value: 9388721653,
+      href: 'https://t.me/9388721653',
+    },
+    {
+      icon: Clock,
+      title: t('CONTACT.RESPONSE_TITLE'),
+      description: t('CONTACT.RESPONSE_DESC'),
+      value: t('CONTACT.RESPONSE_TIME'),
+      href: null,
+    },
+  ];
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // شبیه‌سازی ارسال فرم
     await new Promise(resolve => setTimeout(resolve, 1000));
-
     setIsSubmitting(false);
     setIsSubmitted(true);
   };
@@ -53,22 +58,19 @@ export default function ContactPage() {
     <div className='min-h-screen bg-background'>
       <Header />
       <main>
-        {/* هیرو */}
         <section className='pt-32 pb-16 lg:pt-40 lg:pb-20'>
           <div className='mx-auto max-w-7xl px-6 lg:px-8'>
             <div className='mx-auto max-w-2xl text-center'>
               <h1 className='text-4xl font-bold tracking-tight text-foreground sm:text-5xl text-balance animate-fade-in-up'>
-                بیایید با هم چیزی عالی بسازیم
+                {t('CONTACT.HERO_TITLE')}
               </h1>
               <p className='mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up delay-200'>
-                آماده‌اید حضور آنلاین خود را ارتقا دهید؟ با ما تماس بگیرید و یک
-                نمونه طراحی رایگان برای کسب‌وکارتان دریافت کنید.
+                {t('CONTACT.HERO_DESC')}
               </p>
             </div>
           </div>
         </section>
 
-        {/* بخش تماس */}
         <section className='pb-20 lg:pb-32'>
           <div className='mx-auto max-w-7xl px-6 lg:px-8'>
             <div ref={formRef} className='grid gap-12 lg:grid-cols-2'>
@@ -81,10 +83,10 @@ export default function ContactPage() {
               >
                 <CardContent className='p-6 lg:p-8'>
                   <h2 className='text-2xl font-bold text-foreground'>
-                    درخواست نمونه طراحی رایگان
+                    {t('CONTACT.FORM_TITLE')}
                   </h2>
                   <p className='mt-2 text-muted-foreground'>
-                    فرم زیر را پر کنید و ظرف ۲۴ ساعت با شما تماس خواهیم گرفت.
+                    {t('CONTACT.FORM_DESC')}
                   </p>
 
                   {isSubmitted ? (
@@ -93,11 +95,10 @@ export default function ContactPage() {
                         <CheckCircle className='size-8 text-accent' />
                       </div>
                       <h3 className='text-lg font-semibold text-foreground'>
-                        متشکریم!
+                        {t('CONTACT.THANK_YOU_TITLE')}
                       </h3>
                       <p className='mt-2 text-muted-foreground'>
-                        پیام شما دریافت شد و ظرف ۲۴ ساعت با شما تماس خواهیم
-                        گرفت.
+                        {t('CONTACT.THANK_YOU_DESC')}
                       </p>
                     </div>
                   ) : (
@@ -110,12 +111,12 @@ export default function ContactPage() {
                               focusedField === 'firstName' ? 'text-accent' : ''
                             }`}
                           >
-                            نام
+                            {t('CONTACT.LABEL_FIRST_NAME')}
                           </Label>
                           <Input
                             id='firstName'
                             required
-                            placeholder='علی'
+                            placeholder={t('CONTACT.PLACEHOLDER_FIRST_NAME')}
                             onFocus={() => setFocusedField('firstName')}
                             onBlur={() => setFocusedField(null)}
                             className='transition-all duration-300 focus:border-accent focus:ring-accent/20 focus:shadow-lg focus:shadow-accent/10'
@@ -128,12 +129,12 @@ export default function ContactPage() {
                               focusedField === 'lastName' ? 'text-accent' : ''
                             }`}
                           >
-                            نام خانوادگی
+                            {t('CONTACT.LABEL_LAST_NAME')}
                           </Label>
                           <Input
                             id='lastName'
                             required
-                            placeholder='رضایی'
+                            placeholder={t('CONTACT.PLACEHOLDER_LAST_NAME')}
                             onFocus={() => setFocusedField('lastName')}
                             onBlur={() => setFocusedField(null)}
                             className='transition-all duration-300 focus:border-accent focus:ring-accent/20 focus:shadow-lg focus:shadow-accent/10'
@@ -148,7 +149,7 @@ export default function ContactPage() {
                             focusedField === 'email' ? 'text-accent' : ''
                           }`}
                         >
-                          ایمیل
+                          {t('CONTACT.LABEL_EMAIL')}
                         </Label>
                         <Input
                           id='email'
@@ -168,12 +169,12 @@ export default function ContactPage() {
                             focusedField === 'business' ? 'text-accent' : ''
                           }`}
                         >
-                          نام کسب‌وکار
+                          {t('CONTACT.LABEL_BUSINESS')}
                         </Label>
                         <Input
                           id='business'
                           required
-                          placeholder='نام کسب‌وکار شما'
+                          placeholder={t('CONTACT.PLACEHOLDER_BUSINESS')}
                           onFocus={() => setFocusedField('business')}
                           onBlur={() => setFocusedField(null)}
                           className='transition-all duration-300 focus:border-accent focus:ring-accent/20 focus:shadow-lg focus:shadow-accent/10'
@@ -187,11 +188,11 @@ export default function ContactPage() {
                             focusedField === 'businessType' ? 'text-accent' : ''
                           }`}
                         >
-                          نوع کسب‌وکار
+                          {t('CONTACT.LABEL_BUSINESS_TYPE')}
                         </Label>
                         <Input
                           id='businessType'
-                          placeholder='مثلاً: نانوایی، رستوران، فروشگاه خرده‌فروشی'
+                          placeholder={t('CONTACT.PLACEHOLDER_BUSINESS_TYPE')}
                           onFocus={() => setFocusedField('businessType')}
                           onBlur={() => setFocusedField(null)}
                           className='transition-all duration-300 focus:border-accent focus:ring-accent/20 focus:shadow-lg focus:shadow-accent/10'
@@ -205,12 +206,12 @@ export default function ContactPage() {
                             focusedField === 'message' ? 'text-accent' : ''
                           }`}
                         >
-                          درباره پروژه خود بگویید
+                          {t('CONTACT.LABEL_MESSAGE')}
                         </Label>
                         <Textarea
                           id='message'
                           rows={4}
-                          placeholder='چه چیزی نیاز دارید؟ آیا وب‌سایت فعلی دارید؟ زمان‌بندی شما چیست؟'
+                          placeholder={t('CONTACT.PLACEHOLDER_MESSAGE')}
                           onFocus={() => setFocusedField('message')}
                           onBlur={() => setFocusedField(null)}
                           className='transition-all duration-300 focus:border-accent focus:ring-accent/20 focus:shadow-lg focus:shadow-accent/10 resize-none'
@@ -226,11 +227,11 @@ export default function ContactPage() {
                         {isSubmitting ? (
                           <span className='flex items-center gap-2'>
                             <div className='size-4 border-2 border-accent-foreground/30 border-t-accent-foreground rounded-full animate-spin' />
-                            در حال ارسال...
+                            {t('CONTACT.SENDING')}
                           </span>
                         ) : (
                           <span className='flex items-center gap-2'>
-                            ارسال پیام
+                            {t('CONTACT.SEND_MESSAGE')}
                             <Send className='size-4 transition-transform group-hover:translate-x-1' />
                           </span>
                         )}
@@ -240,7 +241,6 @@ export default function ContactPage() {
                 </CardContent>
               </Card>
 
-              {/* اطلاعات تماس با انیمیشن */}
               <div
                 className={`space-y-6 transition-all duration-700 delay-200 ${
                   formVisible
@@ -287,39 +287,34 @@ export default function ContactPage() {
                   ))}
                 </div>
 
-                {/* پرسش‌های متداول */}
                 <Card className='bg-card border-border hover:border-accent/30 transition-colors'>
                   <CardContent className='p-6'>
                     <h3 className='text-lg font-semibold text-foreground'>
-                      پرسش‌های متداول
+                      {t('CONTACT.CONTACT_FAQ_TITLE')}
                     </h3>
                     <div className='mt-4 space-y-4'>
                       <div className='group cursor-default'>
                         <p className='font-medium text-foreground group-hover:text-accent transition-colors'>
-                          هزینه طراحی وب‌سایت چقدر است؟
+                          {t('CONTACT.CONTACT_FAQ_Q1')}
                         </p>
                         <p className='mt-1 text-sm text-muted-foreground'>
-                          پکیج‌های ما از 10,000,000 میلیون تومان برای وب‌سایت
-                          پایه شروع می‌شوند. برای قیمت سفارشی با ما تماس بگیرید.
+                          {t('CONTACT.CONTACT_FAQ_A1')}
                         </p>
                       </div>
                       <div className='group cursor-default'>
                         <p className='font-medium text-foreground group-hover:text-accent transition-colors'>
-                          چه مدت طول می‌کشد؟
+                          {t('CONTACT.CONTACT_FAQ_Q2')}
                         </p>
                         <p className='mt-1 text-sm text-muted-foreground'>
-                          اکثر پروژه‌ها ظرف ۲ تا ۳ هفته پس از تأیید تکمیل
-                          می‌شوند.
+                          {t('CONTACT.CONTACT_FAQ_A2')}
                         </p>
                       </div>
                       <div className='group cursor-default'>
                         <p className='font-medium text-foreground group-hover:text-accent transition-colors'>
-                          آیا باید محتوا ارائه دهم؟
+                          {t('CONTACT.CONTACT_FAQ_Q3')}
                         </p>
                         <p className='mt-1 text-sm text-muted-foreground'>
-                          ما می‌توانیم با محتویات موجود شما کار کنیم یا در صورت
-                          نیاز محتوا ایجاد کنیم که ممکن است هزینه اضافی داشته
-                          باشد.
+                          {t('CONTACT.CONTACT_FAQ_A3')}
                         </p>
                       </div>
                     </div>

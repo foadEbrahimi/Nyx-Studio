@@ -1,5 +1,4 @@
 import { ServicePageTemplate } from '@/components/service-page-template';
-import { servicesData } from '@/lib/services-data';
 
 export const metadata = {
   title: 'Website Redesign Services | Nyx-Studio',
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function WebsiteRedesignPage() {
-  return <ServicePageTemplate service={servicesData.redesign} />;
+  return <ServicePageTemplate serviceKey='redesign' />;
 }
