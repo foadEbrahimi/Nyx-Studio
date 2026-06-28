@@ -2,33 +2,20 @@
 
 import { Card, CardContent } from '@/components/ui/card';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
+import { useTranslation } from '@/hooks/useTranslation';
 import { Quote, Star } from 'lucide-react';
 
-const testimonials = [
-  {
-    quote:
-      'Pixelcraft وبسایت قدیمی ما را به یک شاهکار مدرن تبدیل کرد. سفارش‌های آنلاین ما فقط در دو ماه ۱۸۰٪ افزایش یافت!',
-    author: 'سارا چن',
-    role: 'مالک، نانوایی Sweet Delights',
-  },
-  {
-    quote:
-      'حرفه‌ای، سریع و مقرون‌به‌صرفه. دقیقاً فهمیدند که تعمیرگاه خودرو ما چه نیاز دارد. شدیداً توصیه می‌کنم!',
-    author: 'مایکل رودریگز',
-    role: 'مالک، تعمیرگاه Mike',
-  },
-  {
-    quote:
-      'بهترین سرمایه‌گذاری‌ای که برای کسب‌وکارمان کرده‌ایم. وبسایت جدید هر ماه با افزایش فروش خودش را جبران می‌کند.',
-    author: 'امیلی واتسون',
-    role: 'مالک، بوتیک Urban Style',
-  },
-];
-
 export function TestimonialsSection() {
+  const t = useTranslation();
   const { ref: sectionRef, isVisible } = useScrollAnimation<HTMLElement>({
     threshold: 0.4,
   });
+
+  const items = t('TESTIMONIALS.ITEMS') as Array<{
+    QUOTE: string;
+    AUTHOR: string;
+    ROLE: string;
+  }>;
 
   return (
     <section ref={sectionRef} className='py-20 lg:py-32'>
@@ -39,17 +26,17 @@ export function TestimonialsSection() {
           }`}
         >
           <h2 className='text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>
-            مورد اعتماد صاحبان کسب‌وکارهای محلی
+            {t('TESTIMONIALS.TITLE')}
           </h2>
           <p className='mt-4 text-lg text-muted-foreground'>
-            فقط به حرف ما اکتفا نکنید. این چیزی است که مشتریان ما می‌گویند.
+            {t('TESTIMONIALS.DESCRIPTION')}
           </p>
         </div>
 
         <div className='mt-16 grid gap-8 lg:grid-cols-3'>
-          {testimonials.map((testimonial, index) => (
+          {items.map((testimonial, index) => (
             <Card
-              key={testimonial.author}
+              key={testimonial.AUTHOR}
               className={`bg-card border-border group hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10 transition-all duration-500 ${
                 isVisible
                   ? 'opacity-100 translate-y-0'
@@ -71,14 +58,14 @@ export function TestimonialsSection() {
                   ))}
                 </div>
                 <blockquote className='text-foreground leading-relaxed group-hover:text-foreground/90 transition-colors'>
-                  "{testimonial.quote}"
+                  &ldquo;{testimonial.QUOTE}&rdquo;
                 </blockquote>
                 <div className='mt-6 border-t border-border pt-4 group-hover:border-accent/30 transition-colors'>
                   <div className='font-medium text-foreground'>
-                    {testimonial.author}
+                    {testimonial.AUTHOR}
                   </div>
                   <div className='text-sm mt-1 text-muted-foreground'>
-                    {testimonial.role}
+                    {testimonial.ROLE}
                   </div>
                 </div>
               </CardContent>

@@ -1,5 +1,4 @@
 import { ServicePageTemplate } from '@/components/service-page-template';
-import { servicesData } from '@/lib/services-data';
 
 export const metadata = {
   title: 'Branding & UI/UX Design Services | Nyx-Studio',
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function BrandingUiUxPage() {
-  return <ServicePageTemplate service={servicesData.branding} />;
+  return <ServicePageTemplate serviceKey='branding' />;
 }

@@ -7,49 +7,36 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useEffect, useMemo, useState } from 'react';
-
-const PLANS = [
-  {
-    name: 'استاندارد',
-    price: 15000000,
-    desc: 'مناسب سایت‌های ساده و معرفی خدمات',
-  },
-  { name: 'حرفه‌ای', price: 25000000, desc: 'برای کسب‌وکارهای در حال رشد' },
-  { name: 'سازمانی', price: 60000000, desc: 'پروژه‌های بزرگ و پیچیده' },
-];
-
-const ADDONS = [
-  { id: 'seo', label: 'بهینه‌سازی سئو', price: 5000000 },
-  { id: 'chatbot', label: 'چت‌بات هوشمند', price: 7000000 },
-  { id: 'pwa', label: 'وب‌اپلیکیشن (PWA)', price: 3000000 },
-  { id: 'redesign', label: 'بازطراحی سایت', price: 8000000 },
-];
-
-const SITE_TYPES = [
-  { label: 'املاک', recommendedPlan: 'حرفه‌ای', recommendedAddons: ['seo'] },
-  {
-    label: 'فروشگاه اینترنتی',
-    recommendedPlan: 'سازمانی',
-    recommendedAddons: ['seo', 'pwa'],
-  },
-  {
-    label: 'وبلاگ / سایت محتوایی',
-    recommendedPlan: 'استاندارد',
-    recommendedAddons: ['seo'],
-  },
-  {
-    label: 'نمونه‌کار شخصی',
-    recommendedPlan: 'استاندارد',
-    recommendedAddons: [],
-  },
-  { label: 'سایر', recommendedPlan: 'استاندارد', recommendedAddons: [] },
-];
-
-const formatPrice = (price: number) => price.toLocaleString('fa-IR') + ' تومان';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function ServiceCostCalculator() {
-  const [siteType, setSiteType] = useState('املاک');
-  const [plan, setPlan] = useState('استاندارد');
+  const t = useTranslation();
+
+  const PLANS = [
+    { name: 'Standard', nameKey: 'standard', price: 15000000, desc: 'Suitable for simple and introductory websites' },
+    { name: 'Professional', nameKey: 'professional', price: 25000000, desc: 'For growing businesses' },
+    { name: 'Enterprise', nameKey: 'enterprise', price: 60000000, desc: 'Large and complex projects' },
+  ];
+
+  const ADDONS = [
+    { id: 'seo', label: 'SEO Optimization', price: 5000000 },
+    { id: 'chatbot', label: 'Smart Chatbot', price: 7000000 },
+    { id: 'pwa', label: 'Web App (PWA)', price: 3000000 },
+    { id: 'redesign', label: 'Website Redesign', price: 8000000 },
+  ];
+
+  const SITE_TYPES = [
+    { label: 'Real Estate', recommendedPlan: 'professional', recommendedAddons: ['seo'] },
+    { label: 'Online Store', recommendedPlan: 'enterprise', recommendedAddons: ['seo', 'pwa'] },
+    { label: 'Blog / Content Site', recommendedPlan: 'standard', recommendedAddons: ['seo'] },
+    { label: 'Personal Portfolio', recommendedPlan: 'standard', recommendedAddons: [] },
+    { label: 'Other', recommendedPlan: 'standard', recommendedAddons: [] },
+  ];
+
+  const formatPrice = (price: number) => price.toLocaleString('en-US') + ' ' + t('CALCULATOR.TOMAN');
+
+  const [siteType, setSiteType] = useState('Real Estate');
+  const [plan, setPlan] = useState('Standard');
   const [addons, setAddons] = useState<string[]>([]);
   const [support, setSupport] = useState(0);
   const [customMessage, setCustomMessage] = useState('');
@@ -57,7 +44,8 @@ export function ServiceCostCalculator() {
   useEffect(() => {
     const site = SITE_TYPES.find(s => s.label === siteType);
     if (site) {
-      setPlan(site.recommendedPlan);
+      const matchedPlan = PLANS.find(p => p.nameKey === site.recommendedPlan);
+      if (matchedPlan) setPlan(matchedPlan.name);
       setAddons(site.recommendedAddons);
     }
   }, [siteType]);
@@ -70,7 +58,7 @@ export function ServiceCostCalculator() {
     [addons],
   );
 
-  const supportPrice = support * 1000000; // هر ماه پشتیبانی ۱ میلیون تومان
+  const supportPrice = support * 1000000;
   const total = basePrice + addonsPrice + supportPrice;
 
   const toggleAddon = (id: string) =>
@@ -79,23 +67,23 @@ export function ServiceCostCalculator() {
     );
 
   const summaryText = `
-سلام، درخواست برآورد هزینه با مشخصات زیر را دارم:
+Hello, I'm requesting a cost estimate with the following details:
 
-نوع سایت: ${siteType}
-پلن انتخابی: ${plan} (${formatPrice(basePrice)})
-افزونه‌ها: ${
+Site Type: ${siteType}
+Selected Plan: ${plan} (${formatPrice(basePrice)})
+Add-ons: ${
     addons.length > 0
-      ? addons.map(id => ADDONS.find(a => a.id === id)!.label).join('، ')
-      : 'ندارد'
+      ? addons.map(id => ADDONS.find(a => a.id === id)!.label).join(', ')
+      : 'None'
   } (${formatPrice(addonsPrice)})
-پشتیبانی: ${support} ماه (${formatPrice(supportPrice)})
-مجموع کل: ${formatPrice(total)}
+Support: ${support} months (${formatPrice(supportPrice)})
+Total: ${formatPrice(total)}
 
-${customMessage ? `پیام تکمیلی: ${customMessage}` : ''}
+${customMessage ? `Additional Message: ${customMessage}` : ''}
 `;
 
   const sendEmail = () => {
-    const subject = encodeURIComponent('درخواست برآورد هزینه خدمات');
+    const subject = encodeURIComponent('Service Cost Estimate Request');
     const body = encodeURIComponent(summaryText);
     window.location.href = `mailto:nyxStudio.team@proton.me?subject=${subject}&body=${body}`;
   };
@@ -104,18 +92,17 @@ ${customMessage ? `پیام تکمیلی: ${customMessage}` : ''}
     <section className='pb-10 px-5'>
       <div className='text-center mb-10'>
         <h1 className='text-3xl md:text-4xl font-bold'>
-          محاسبه‌گر هوشمند هزینه خدمات
+          {t('CALCULATOR.TITLE')}
         </h1>
         <p className='text-muted-foreground mt-2'>
-          نوع سایت، پلن و امکانات موردنظر خود را انتخاب کنید و بلافاصله برآورد
-          هزینه را ببینید.
+          {t('CALCULATOR.DESC')}
         </p>
       </div>
 
       <div className='max-w-5xl mx-auto grid md:grid-cols-3 gap-6'>
         <Card>
           <CardHeader>
-            <CardTitle>۰. انتخاب نوع سایت</CardTitle>
+            <CardTitle>{t('CALCULATOR.STEP_SITE')}</CardTitle>
           </CardHeader>
           <CardContent className='space-y-3'>
             {SITE_TYPES.map(s => (
@@ -136,7 +123,7 @@ ${customMessage ? `پیام تکمیلی: ${customMessage}` : ''}
 
         <Card>
           <CardHeader>
-            <CardTitle>۱. انتخاب پلن</CardTitle>
+            <CardTitle>{t('CALCULATOR.STEP_PLAN')}</CardTitle>
           </CardHeader>
           <CardContent className='space-y-3'>
             {PLANS.map(p => (
@@ -161,7 +148,7 @@ ${customMessage ? `پیام تکمیلی: ${customMessage}` : ''}
 
         <Card>
           <CardHeader>
-            <CardTitle>۲. امکانات اختیاری</CardTitle>
+            <CardTitle>{t('CALCULATOR.STEP_ADDONS')}</CardTitle>
           </CardHeader>
           <CardContent className='space-y-3'>
             {ADDONS.map(a => (
@@ -185,7 +172,7 @@ ${customMessage ? `پیام تکمیلی: ${customMessage}` : ''}
             <Separator />
 
             <div className='space-y-2'>
-              <Label>مدت پشتیبانی (ماه)</Label>
+              <Label>{t('CALCULATOR.SUPPORT_LABEL')}</Label>
               <Input
                 type='number'
                 min={0}
@@ -198,7 +185,7 @@ ${customMessage ? `پیام تکمیلی: ${customMessage}` : ''}
 
         <Card className='bg-primary/5 md:col-span-3'>
           <CardHeader>
-            <CardTitle>۳. خلاصه درخواست</CardTitle>
+            <CardTitle>{t('CALCULATOR.STEP_SUMMARY')}</CardTitle>
           </CardHeader>
           <CardContent className='space-y-3'>
             <div className='whitespace-pre-wrap bg-muted/20 p-3 rounded text-right'>
@@ -206,7 +193,7 @@ ${customMessage ? `پیام تکمیلی: ${customMessage}` : ''}
             </div>
 
             <Button onClick={sendEmail} className='w-full cursor-pointer'>
-              ارسال درخواست از طریق ایمیل
+              {t('CALCULATOR.SEND_REQUEST')}
             </Button>
           </CardContent>
         </Card>

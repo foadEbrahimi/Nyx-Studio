@@ -9,45 +9,49 @@ import { useEffect, useRef, useState } from 'react';
 
 import logo from '../../public/logo4.png';
 import { useLang } from '@/app/[locale]/_provider/LangContext';
+import { useTranslation } from '@/hooks/useTranslation';
 import { LanguageSwitcher } from '@/components/language-switcher';
 
-const serviceLinks = [
-  { name: 'طراحی وبسایت', href: '/services/web-design', icon: 'palette' },
-  {
-    name: 'بازطراحی وبسایت',
-    href: '/services/website-redesign',
-    icon: 'refreshCw',
-  },
-  {
-    name: 'راه‌اندازی فروشگاه اینترنتی',
-    href: '/services/ecommerce-setup',
-    icon: 'shoppingCart',
-  },
-  {
-    name: 'برندینگ و UI/UX',
-    href: '/services/branding-uiux',
-    icon: 'sparkles',
-  },
-  {
-    name: 'پشتیبانی و نگهداری',
-    href: '/services/maintenance-support',
-    icon: 'wrench',
-  },
-];
-const navigation = [
-  { name: 'نمونه‌کارها', href: 'portfolio' },
-  { name: 'تعرفه‌ها', href: '#pricing' },
-  { name: 'وبلاگ', href: 'blog' },
-  { name: 'درباره ما', href: 'about' },
-  { name: 'تماس با ما', href: 'contact' },
-];
 export default function Header() {
   const { lang } = useLang();
+  const t = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLDivElement>(null);
+
+  const serviceLinks = [
+    { name: t('NAV.WEB_DESIGN'), href: '/services/web-design', icon: 'palette' },
+    {
+      name: t('NAV.WEBSITE_REDESIGN'),
+      href: '/services/website-redesign',
+      icon: 'refreshCw',
+    },
+    {
+      name: t('NAV.ECOMMERCE'),
+      href: '/services/ecommerce-setup',
+      icon: 'shoppingCart',
+    },
+    {
+      name: t('NAV.BRANDING'),
+      href: '/services/branding-uiux',
+      icon: 'sparkles',
+    },
+    {
+      name: t('NAV.MAINTENANCE'),
+      href: '/services/maintenance-support',
+      icon: 'wrench',
+    },
+  ];
+
+  const navigation = [
+    { name: t('NAV.PORTFOLIO'), href: 'portfolio' },
+    { name: t('NAV.PRICING'), href: '#pricing' },
+    // { name: t('NAV.BLOG'), href: 'blog' },
+    { name: t('NAV.ABOUT'), href: 'about' },
+    { name: t('NAV.CONTACT'), href: 'contact' },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,9 +85,6 @@ export default function Header() {
       <nav className='flex items-center justify-between px-4 py-3 lg:px-6'>
         <div className='flex lg:flex-1'>
           <Link href={`/${lang}`} className='-m-1.5 p-1.5 group'>
-            {/* <span className='text-xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent'>
-              Nyx-Studio<span className='text-accent'>.</span>
-            </span> */}
             <Image src={logo} className='w-16' alt='' />
           </Link>
         </div>
@@ -111,7 +112,7 @@ export default function Header() {
               onClick={() => setServicesOpen(!servicesOpen)}
               className='flex items-center gap-1 font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground group py-1'
             >
-              خدمات
+              {t('NAV.SERVICES')}
               <ChevronDown
                 className={`size-4 transition-transform duration-300 ${
                   servicesOpen ? 'rotate-180' : ''
@@ -133,7 +134,7 @@ export default function Header() {
                   onClick={() => setServicesOpen(false)}
                   className='flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-foreground hover:bg-accent/10 hover:text-accent transition-colors'
                 >
-                  همه خدمات
+                  {t('NAV.ALL_SERVICES')}
                 </Link>
                 <div className='h-px bg-border my-2' />
                 {serviceLinks.map(service => {
@@ -158,7 +159,7 @@ export default function Header() {
 
           {navigation.map(item => (
             <Link
-              key={item.name}
+              key={item.href}
               href={`/${lang}/${item.href}`}
               className='relative font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground group py-1'
             >
@@ -169,13 +170,12 @@ export default function Header() {
         </div>
 
         <div className='hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-3'>
-          {/* <ThemeToggle variant='minimal' /> */}
-          {/* <LanguageSwitcher /> */}
+          <LanguageSwitcher />
           <Button
             asChild
             className='bg-accent text-accent-foreground hover:bg-accent/90 shadow-2xl shadow-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/25'
           >
-            <Link href={`/${lang}/contact`}>دریافت مشاوره رایگان</Link>
+            <Link href={`/${lang}/contact`}>{t('NAV.FREE_CONSULTATION')}</Link>
           </Button>
         </div>
       </nav>
@@ -189,7 +189,7 @@ export default function Header() {
                 onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                 className='flex items-center justify-between w-full py-2.5 text-base font-medium text-muted-foreground hover:text-accent transition-colors duration-300'
               >
-                خدمات
+                {t('NAV.SERVICES')}
                 <ChevronDown
                   className={`size-5 transition-transform duration-300 ${
                     mobileServicesOpen ? 'rotate-180' : ''
@@ -205,18 +205,18 @@ export default function Header() {
               >
                 <div className='pl-4 space-y-1 pb-2'>
                   <Link
-                    href='/services'
+                    href={`/${lang}/services`}
                     onClick={() => setMobileMenuOpen(false)}
                     className='block py-2 font-medium text-foreground hover:text-accent transition-colors'
                   >
-                    همه خدمات
+                    {t('NAV.ALL_SERVICES')}
                   </Link>
                   {serviceLinks.map(service => {
                     const IconComponent = getIcon(service.icon);
                     return (
                       <Link
                         key={service.href}
-                        href={service.href}
+                        href={`/${lang}${service.href}`}
                         onClick={() => setMobileMenuOpen(false)}
                         className='flex items-center gap-2 py-2 text-muted-foreground hover:text-accent transition-colors'
                       >
@@ -231,22 +231,19 @@ export default function Header() {
 
             {navigation.map(item => (
               <Link
-                key={item.name}
-                href={item.href}
+                key={item.href}
+                href={`/${lang}/${item.href}`}
                 onClick={() => setMobileMenuOpen(false)}
                 className='block py-2.5 text-base font-medium text-muted-foreground hover:text-accent transition-colors duration-300'
               >
                 {item.name}
               </Link>
             ))}
-            {/* <div className='flex items-center gap-3 pt-4 border-t border-border/50 mt-4'>
-              <ThemeToggle variant='tabs' />
-            </div> */}
             <Button
               asChild
               className='mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/90'
             >
-              <Link href='/contact'>دریافت مشاوره رایگان</Link>
+              <Link href={`/${lang}/contact`}>{t('NAV.FREE_CONSULTATION')}</Link>
             </Button>
           </div>
         </div>

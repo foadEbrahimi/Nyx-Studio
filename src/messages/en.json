@@ -1,175 +1,315 @@
 {
-  "VISIT": "More",
-  "PEPE": "Pepe",
-  "PEPE_TO": "Pepe is",
-  "MAIN_PAGE": "Main Page",
-  "FULL_NAME": "Full Name",
-  "ENTER_FULL_NAME": "Enter your full name...",
-  "MOBILE_NUMBER": "Mobile Number",
-  "CUSTOM_TEXT": "Custom Text",
-  "CUSTOM_DONATE": "Desired Amount",
-  "DONATION_AMOUNT": "Donation Amount (tomaan)",
-  "CUSTOM_DONATION_AMOUNT": "Custom Donation Amount",
-  "SEARCH": "Search",
-  "SEARCH_PLACEHOLDER": "Search...",
-  "PREVIOUS": "Previous",
-  "NEXT": "Next",
-  "CATEGORY": "Category",
-  "TABLE_OF_CONTENTS": "Table of Contents",
-  "SHARE_CONTENT": "$Share$ Content",
-  "RELATED_ARTICLES": "Related $Articles$",
-  "SENDING": "Sending...",
-  "CONTINUE": "Continue...",
-  "TRY_AGAIN": "Try again",
-  "NO_RESULTS_FOUND": "No results found!",
-  "QUICK_ACCESS": "$Quick$ Access",
-  "PROJECTS": "Pepe Projects",
-  "SOCIAL_NETWORKS": "$Social$ Networks",
-  "IMAGE_FORMAT": "Image $Format$",
-  "DOWNLOAD_COUNT": "Download $Count$",
-  "DOWNLOAD_IMAGE": "Download Image",
-  "LOST_MESSAGE": "Are you lost, $buddy$?!",
-  "RETURN_TO_HOME": "Return to $Home$",
-  "SORT_BASE_MOST": "highest amount",
-  "SORT_BASE_NEW": "newest donate",
-  "SITE_ADDRESS": "Website Address",
-  "STATUS": "status",
-  "finished": "finished",
-  "development": "development",
-  "updating": "updating",
-  "SELECT": "Select..",
-  "EMAIL_PEPE": "$Email$ the Land of Pepe",
-  "TOMAN": "toman",
-  "ERROR": "Something went wrong :((",
-  "ERROR_FETCHING": "please try again or call support",
-  "ERROR_PHONE_NUMBER": "phone number cannot be empty",
-  "ERROR_FULLNAME": "fullname cannot be empty",
-  "ERROR_EMAIL": "email cannot be empty",
-  "ERROR_AMOUNT": "amount cannot be empty",
-  "ERROR_DONATION_TEXT": "donation text cannot be empty",
-  "ERROR_PHONE_NUMBER_INVALID": "phone number is invalid",
-  "ERROR_SEARCH": "The value must be more than three characters",
-  "USE_CLIENT": "use client",
-  "FULLNAME": "fullname",
-  "TEXT": "text",
-  "DASHBOARD": "Dashboard",
-  "LOGIN": "Login",
-  "AMOUNT": "amount",
-  "COMINGSOON": "Coming soon",
-  "DONATION_VERIFICATION": "donation verification",
-  "DONATION_DETAILS": "donation details",
-  "CHECKING_PAYMENT...": "checking payment...",
-  "PAYMENT_INFORMATION_IS_INCOMPLETE": "payment information is incomplete",
-  "USER_INFORMATION_NOT_FOUND": "user information not found",
-  "PAYMENT_WAS_SUCCESSFUL": "payment was successful",
-  "PAYMENT_WAS_NOT_COMPLETED_PLEASE_TRY_AGAIN": "payment was not completed, please try again",
-  "PAYMENT_HAS_BEEN_CANCELED": "payment has been canceled",
-  "ERROR_CONNECTING_TO_THE_SERVER_PLEASE_CONTACT_SUPPORT": "error connecting to the server, please contact support",
-  "AN_UNKNOWN_ERROR_OCCURRED": "an unknown error occurred",
-  "NAME": "name",
-  "NUMBER": "number",
-  "DONATION_TEXT": "donation text",
-  "PAYMENT_STATUS": "payment status",
-  "ABOUT-US": "About Us",
-  "BLOG": "Blog",
-  "CONTACT-US": "Contact Us",
-  "GALLERY": "Gallery",
-  "COPYRIGHT": "all rights to this website are belong to the pepe community.",
-  "ORDER": "order",
-  "REQUEST_SUBMITED": "Our colleagues will contact you soon",
-  "WRONG-NUMBER-OR-NAME": "phone number and name is required",
-  "ALREADY-REQUEST": "You have already registered a call request",
-  "SUBMITED": "Congratulation :))",
-  "LOGIN_TITLE_BEFORE": "Login",
-  "LOGIN_TITLE_MIDDLE": "or",
-  "LOGIN_TITLE_AFTER": "Join",
-  "LOGIN_BTN": "Login | Register",
-  "LOGIN_DESC": "A verification code will be sent to your mobile number via SMS.",
-  "LOGIN_Phone": "Phone number",
-  "LOGIN_TITLE_OTP": "Enter the code sent by SMS",
-  "LOGIN_BTN_OTP": "ُVerify",
-  "LOGIN_AGAIN_OTP": "Request Again",
-  "LOGIN_APPLY_OTP": "Request Again in",
-  "LOGIN_SECOND": "second",
-  "LOGIN_": {
-    "LOGIN": {
-      "LOGIN_TITLE_BEFORE": "Welcome to",
-      "LOGIN_TITLE_MIDDLE": "Pepe",
-      "LOGIN_TITLE_AFTER": "",
-      "LOGIN_DESC": "Enter your mobile number to continue",
-      "LOGIN_PHONE": "Mobile Number",
-      "LOGIN_CAPTCHA_TITLE": "Please solve the sum below",
-      "LOGIN_BTN": "Continue",
-      "LOGIN_LOADING": "Checking..."
+  "HERO": {
+    "BADGE": "Small team, big results",
+    "TITLE_1": "We build modern websites for",
+    "TITLE_2": "local businesses",
+    "DESCRIPTION": "A small but powerful startup helping local shops and small businesses upgrade their online presence. With a fast, professional website, attract more customers.",
+    "CTA": "Get Free Consultation",
+    "PORTFOLIO": "View Portfolio",
+    "TRUST": "Fast Delivery • Affordable Prices • Mobile-First Design"
+  },
+  "NAV": {
+    "SERVICES": "Services",
+    "ALL_SERVICES": "All Services",
+    "PORTFOLIO": "Portfolio",
+    "PRICING": "Pricing",
+    "BLOG": "Blog",
+    "ABOUT": "About Us",
+    "CONTACT": "Contact Us",
+    "FREE_CONSULTATION": "Get Free Consultation",
+    "WEB_DESIGN": "Web Design",
+    "WEBSITE_REDESIGN": "Website Redesign",
+    "ECOMMERCE": "E-commerce Setup",
+    "BRANDING": "Branding & UI/UX",
+    "MAINTENANCE": "Maintenance & Support"
+  },
+  "STATS": {
+    "WEBSITES": "Websites Built",
+    "WEBSITES_DESC": "For local businesses",
+    "SATISFACTION": "Client Satisfaction",
+    "SATISFACTION_DESC": "Happy clients",
+    "DELIVERY": "2 Weeks",
+    "DELIVERY_DESC": "Average delivery time",
+    "GROWTH": "3x",
+    "GROWTH_DESC": "Customer increase"
+  },
+  "BEFORE_AFTER": {
+    "TITLE": "Real results for real businesses",
+    "DESCRIPTION": "See how we've helped local businesses transform their online presence",
+    "BEFORE": "Before",
+    "AFTER": "After",
+    "ITEMS": [
+      { "NAME": "Local Bakery", "BEFORE": "Old website with no mobile support", "AFTER": "Modern online store with online ordering", "RESULT": "+180% online orders" },
+      { "NAME": "Auto Repair Shop", "BEFORE": "No website, just word-of-mouth", "AFTER": "Professional website with online booking", "RESULT": "+250% new customers" },
+      { "NAME": "Clothing Boutique", "BEFORE": "Simple template, slow loading", "AFTER": "Fast and beautiful online store", "RESULT": "+320% online sales" }
+    ]
+  },
+  "HOW_IT_WORKS": {
+    "TITLE": "How We Work",
+    "DESCRIPTION": "Getting your new website is simple. Here's our proven 3-step process.",
+    "STEPS": [
+      { "NUMBER": "01", "TITLE": "Contact Us", "DESCRIPTION": "Tell us about your business and what you need. We'll review your goals and vision." },
+      { "NUMBER": "02", "TITLE": "Free Demo", "DESCRIPTION": "We create a design sample for your website so you can see exactly what you'll get." },
+      { "NUMBER": "03", "TITLE": "Launch", "DESCRIPTION": "After approval, your new website is completed and launched within 2 weeks." }
+    ]
+  },
+  "TESTIMONIALS": {
+    "TITLE": "Trusted by local business owners",
+    "DESCRIPTION": "Don't just take our word for it. Here's what our clients say.",
+    "ITEMS": [
+      { "QUOTE": "Pixelcraft turned our old website into a modern masterpiece. Our online orders increased by 180% in just two months!", "AUTHOR": "Sarah Chen", "ROLE": "Owner, Sweet Delights Bakery" },
+      { "QUOTE": "Professional, fast, and affordable. They understood exactly what our auto repair shop needed. Highly recommend!", "AUTHOR": "Michael Rodriguez", "ROLE": "Owner, Mike's Garage" },
+      { "QUOTE": "Best investment we've made for our business. The new website pays for itself every month with increased sales.", "AUTHOR": "Emily Watson", "ROLE": "Owner, Urban Style Boutique" }
+    ]
+  },
+  "PRICING": {
+    "TITLE": "Pricing Plans",
+    "DESCRIPTION": "Transparent, one-time pricing for early clients. No hidden fees.",
+    "BEST": "Best Choice",
+    "ONETIME": "one-time",
+    "START_PROJECT": "Start Project",
+    "CUSTOM": "Looking for a custom solution?",
+    "CUSTOM_LINK": "Get a custom quote",
+    "PLANS": [
+      { "NAME": "Starter", "PRICE": "$5,000,000 Toman", "DESCRIPTION": "Basic package for startups and new businesses.", "FEATURES": ["Single-page website", "Modern responsive design", "Simple contact form", "Basic SEO optimization", "1 revision", "Delivery in 3-5 days"], "POPULAR": false },
+      { "NAME": "Growth", "PRICE": "$12,000,000 Toman", "DESCRIPTION": "Ideal for businesses looking for credibility and visibility.", "FEATURES": ["Up to 5 custom pages", "Professional responsive UI", "Contact forms & integrations", "SEO optimization", "3 revisions", "Performance optimization", "Google Analytics setup", "Delivery in 7-10 days"], "POPULAR": true },
+      { "NAME": "Scale", "PRICE": "$23,000,000 Toman", "DESCRIPTION": "Advanced solution for brands ready for serious growth.", "FEATURES": ["Up to 10 custom pages", "Optional online store setup", "Advanced SEO package", "Unlimited revisions", "Booking or lead capture system", "Priority support", "Delivery in 14-18 days"], "POPULAR": false }
+    ]
+  },
+  "FAQ": {
+    "TITLE": "Frequently Asked Questions",
+    "DESCRIPTION": "Everything you need to know about working with us.",
+    "ITEMS": [
+      { "QUESTION": "How much does website design cost?", "ANSWER": "Our packages start from 5,000,000 Toman for a single-page website and go up to 20,000,000 Toman for advanced websites with online stores. We can also offer custom pricing for larger projects. Each project includes a free design preview so you can see exactly what you'll get before ordering." },
+      { "QUESTION": "How long does it take to build a website?", "ANSWER": "Most projects are completed within 2-3 weeks after design approval. Simple websites may be ready in 1 week, while more complex e-commerce sites may take 3-4 weeks. We'll provide an exact timeline after reviewing your needs." },
+      { "QUESTION": "Do I need to prepare content and images myself?", "ANSWER": "You can provide your own content and images, or we can help you create them. Copywriting and stock photography services are also available as add-ons. For the free design preview, we use placeholder content so you can see the design and style." },
+      { "QUESTION": "Will my website work on mobile devices?", "ANSWER": "All websites we build are fully responsive and mobile-first. This means your website will look great on all devices — phones, tablets, and desktops. Mobile optimization is essential for reaching today's customers." },
+      { "QUESTION": "Can you work on my existing website?", "ANSWER": "Yes! We offer website redesign services and can transform your current website into a modern, professional platform. We can also migrate content from your old website to the new one." },
+      { "QUESTION": "What services do you provide after launch?", "ANSWER": "We offer monthly maintenance packages starting from 500,000 Toman that include security updates, content changes, performance monitoring, and technical support. You can also manage the website yourself, and we provide training and documentation." },
+      { "QUESTION": "Can you provide hosting as well?", "ANSWER": "We can set up your website hosting through trusted providers like Vercel or Netlify. Hosting is usually free for simple websites, and starts from 200,000 Toman per month for high-traffic sites. We'll recommend the best option based on your needs." },
+      { "QUESTION": "Can I update the website myself?", "ANSWER": "Depending on the platform your website is built on, you may be able to make simple changes yourself. For more control, we can build your website with a content management system (CMS) so you can edit text, images, and content without programming knowledge." }
+    ]
+  },
+  "CTA": {
+    "TITLE": "Ready to take your business online?",
+    "DESCRIPTION": "Get a free website design sample for your business. No commitment, no pressure.",
+    "BUTTON": "Get Free Sample"
+  },
+  "FOOTER": {
+    "DESCRIPTION": "Helping local businesses compete with big brands through professional, modern web design. Fast delivery, affordable prices, and impressive results.",
+    "SERVICES": "Services",
+    "ALL_RIGHTS": "All rights reserved.",
+    "MAIN_LINKS": [
+      { "NAME": "Services", "HREF": "/services" },
+      { "NAME": "Portfolio", "HREF": "/portfolio" },
+      { "NAME": "About Us", "HREF": "/about" },
+      { "NAME": "Contact Us", "HREF": "/contact" }
+    ],
+    "SERVICE_LINKS": [
+      { "NAME": "Web Design", "HREF": "/services/web-design" },
+      { "NAME": "Website Redesign", "HREF": "/services/website-redesign" },
+      { "NAME": "E-commerce Setup", "HREF": "/services/ecommerce-setup" },
+      { "NAME": "Maintenance & Support", "HREF": "/services/maintenance-support" }
+    ]
+  },
+  "ABOUT": {
+    "HERO_TITLE": "Small team, big results",
+    "HERO_DESC": "We're a small startup with a big mission: helping local businesses compete with big brands through beautiful, effective web design.",
+    "STORY_TITLE": "Our Story",
+    "STORY_P1": "We started Nyx-Studio after seeing many local businesses struggle with outdated, slow websites — or no website at all. While big companies had design and development teams, local shops were falling behind.",
+    "STORY_P2": "We believed every business, regardless of size, deserves a professional online presence. So we set out to bridge this gap with high-quality, affordable web design specifically for local businesses.",
+    "STORY_P3": "To date, we've helped over 50 local businesses improve their online presence, attract more customers, and compete effectively in the digital age.",
+    "BUSINESSES_HELPED": "Local businesses helped",
+    "AND_GROWING": "and still growing",
+    "VALUES_TITLE": "Our Values",
+    "VALUES_DESC": "Our philosophy guides everything we do.",
+    "VALUE_SPEED_TITLE": "Speed",
+    "VALUE_SPEED_DESC": "We deliver fast without compromising quality. Your website launches in weeks, not months.",
+    "VALUE_SIMPLICITY_TITLE": "Simplicity",
+    "VALUE_SIMPLICITY_DESC": "Clean, user-friendly designs that your customers will love and you can easily manage.",
+    "VALUE_DESIGN_TITLE": "Modern Design",
+    "VALUE_DESIGN_DESC": "Contemporary aesthetics that make your business look professional and on par with big brands.",
+    "VALUE_COLLABORATION_TITLE": "Collaboration",
+    "VALUE_COLLABORATION_DESC": "We're not just providers — we're your partners and we care about your success and growth.",
+    "TEAM_TITLE": "Our Team",
+    "TEAM_DESC": "A small but talented team committed to your success.",
+    "TEAM_ROLE_FOUNDER": "Founder & Lead Designer",
+    "TEAM_BIO_FOUNDER": "Former agency designer with over 8 years of experience helping brands tell their story through design.",
+    "TEAM_ROLE_DEV": "Lead Developer",
+    "TEAM_BIO_DEV": "Full-stack developer passionate about building fast, accessible web experiences.",
+    "TEAM_ROLE_PM": "Project Manager",
+    "TEAM_BIO_PM": "Keeps everything running smoothly and ensures every project exceeds expectations.",
+    "WHY_TITLE": "Why We Exist",
+    "WHY_P1": "Local businesses are the backbone of our communities. They deserve to succeed in the digital age and shouldn't be left behind. We exist to level the playing field — giving small shops the same professional online presence as big brands, at prices they can afford.",
+    "WHY_P2": "When local businesses thrive, the community grows. That's why we love what we do."
+  },
+  "CONTACT": {
+    "HERO_TITLE": "Let's build something great together",
+    "HERO_DESC": "Ready to upgrade your online presence? Get in touch and receive a free design sample for your business.",
+    "FORM_TITLE": "Request a Free Design Sample",
+    "FORM_DESC": "Fill out the form below and we'll contact you within 24 hours.",
+    "THANK_YOU_TITLE": "Thank you!",
+    "THANK_YOU_DESC": "Your message has been received and we'll contact you within 24 hours.",
+    "LABEL_FIRST_NAME": "First Name",
+    "LABEL_LAST_NAME": "Last Name",
+    "LABEL_EMAIL": "Email",
+    "LABEL_BUSINESS": "Business Name",
+    "LABEL_BUSINESS_TYPE": "Business Type",
+    "LABEL_MESSAGE": "Tell us about your project",
+    "PLACEHOLDER_FIRST_NAME": "Ali",
+    "PLACEHOLDER_LAST_NAME": "Rezaei",
+    "PLACEHOLDER_BUSINESS": "Your business name",
+    "PLACEHOLDER_BUSINESS_TYPE": "e.g. Bakery, Restaurant, Retail Store",
+    "PLACEHOLDER_MESSAGE": "What do you need? Do you have an existing website? What's your timeline?",
+    "SENDING": "Sending...",
+    "SEND_MESSAGE": "Send Message",
+    "EMAIL_TITLE": "Email",
+    "EMAIL_DESC": "You can email us anytime",
+    "TELEGRAM_TITLE": "Telegram",
+    "TELEGRAM_DESC": "Quick questions? Message us",
+    "RESPONSE_TITLE": "Response Time",
+    "RESPONSE_DESC": "Usually within",
+    "RESPONSE_TIME": "24 hours",
+    "CONTACT_FAQ_TITLE": "Quick FAQ",
+    "CONTACT_FAQ_Q1": "How much does website design cost?",
+    "CONTACT_FAQ_A1": "Our packages start from 10,000,000 Toman for a basic website. Contact us for custom pricing.",
+    "CONTACT_FAQ_Q2": "How long does it take?",
+    "CONTACT_FAQ_A2": "Most projects are completed within 2-3 weeks after approval.",
+    "CONTACT_FAQ_Q3": "Do I need to provide content?",
+    "CONTACT_FAQ_A3": "We can work with your existing content or create content for you at an additional cost."
+  },
+  "PORTFOLIO": {
+    "HERO_TITLE": "Portfolio",
+    "HERO_DESC": "Real projects, real results. See how we've helped local businesses improve their online presence.",
+    "ALL": "All",
+    "VIEW_PROJECT": "View Project",
+    "NO_PROJECTS": "No projects found in this category.",
+    "CATEGORIES": {
+      "Food & Beverage": "Food & Beverage",
+      "Automotive": "Automotive",
+      "E-commerce": "E-commerce",
+      "Health & Wellness": "Health & Wellness",
+      "Pet Services": "Pet Services",
+      "Logo Design": "Logo Design"
     },
-    "REGISTER": {
-      "REGISTER_TITLE": "Complete Registration",
-      "REGISTER_DESC": "Please enter your first and last name",
-      "REGISTER_FIRST_NAME": "First Name",
-      "REGISTER_FIRST_NAME_PLACEHOLDER": "Enter your first name",
-      "REGISTER_LAST_NAME": "Last Name",
-      "REGISTER_LAST_NAME_PLACEHOLDER": "Enter your last name",
-      "REGISTER_BTN": "Continue",
-      "REGISTER_LOADING": "Sending..."
-    },
-    "CAPTCH": {
-      "TITLE": "To continue, enter the total."
-    },
-    "VERIFY-OTP": {
-      "MESSAGE": "The code is wrong",
-      "RESEND": "Sending new code"
+    "PROJECTS": {
+      "Bakery": { "NAME": "Bakery", "CATEGORY": "Food & Beverage", "DESCRIPTION": "A warm, inviting online presence for a neighborhood bakery with an online menu and product gallery." },
+      "AutoCare": { "NAME": "AutoCare", "CATEGORY": "Automotive", "DESCRIPTION": "A professional website with online booking system for a local auto repair shop." },
+      "UrbanStyle": { "NAME": "UrbanStyle", "CATEGORY": "E-commerce", "DESCRIPTION": "A modern e-commerce platform for a clothing boutique with product filtering and wishlists." },
+      "GreenLeaf": { "NAME": "GreenLeaf", "CATEGORY": "Health & Wellness", "DESCRIPTION": "A calming wellness center website with class schedules, instructor profiles, and online registration." },
+      "PetPals": { "NAME": "PetPals", "CATEGORY": "Pet Services", "DESCRIPTION": "A playful pet grooming and boarding service website with online booking and pet profiles." },
+      "CraftBrew": { "NAME": "CraftBrew", "CATEGORY": "Food & Beverage", "DESCRIPTION": "A craft brewery website with beer catalog, taproom events, and brewery tour booking." },
+      "FitZone": { "NAME": "FitZone", "CATEGORY": "Health & Wellness", "DESCRIPTION": "A gym and fitness center website with class schedules, trainer bios, and membership plans." },
+      "PawPrint": { "NAME": "PawPrint", "CATEGORY": "Logo Design", "DESCRIPTION": "Brand identity for a premium pet care service, focusing on warmth, trust, and modern aesthetics." },
+      "SwiftCode": { "NAME": "SwiftCode", "CATEGORY": "Logo Design", "DESCRIPTION": "Tech brand identity for a software consultancy, focusing on innovation, speed, and reliability." }
     }
   },
-  "MYACCOUNT": {
-    "SIDEBAR_LINK": {
-      "LINK1": "Dashboard",
-      "LINK2": "Orders",
-      "LINK3": "Addresses",
-      "LINK4": "Account details",
-      "LINK5": "Logout",
-      "LINK6": "Api Platform",
-      "LINK7": "Wallet"
+  "SERVICES_PAGE": {
+    "HERO_TITLE": "Services that transform your business",
+    "HERO_DESC": "Everything you need to build a powerful online presence. From design to development and launch, we handle it all professionally and seamlessly."
+  },
+  "SERVICE_TEMPLATE": {
+    "FEATURES_TITLE": "What's Included",
+    "FEATURES_DESC": "Everything you need for a successful",
+    "PROCESS_TITLE": "Our Process",
+    "PROCESS_DESC": "A proven approach that delivers exceptional results every time.",
+    "PORTFOLIO_TITLE": "Featured Projects",
+    "PORTFOLIO_DESC": "Real results from real clients. See how we excel in",
+    "CTA_TITLE": "Ready to get started?",
+    "CTA_DESC": "Let's discuss your project. Get a free consultation and custom quote.",
+    "CTA_BTN": "Request Free Consultation",
+    "VIEW_ALL_PROJECTS": "View All Projects",
+    "VIEW_PROJECTS": "View Projects",
+    "START_NOW": "Get Started",
+    "VIEW_ALL_SERVICES": "View All Services",
+    "KEY_RESULT": "Key Result"
+  },
+  "SERVICE_CARD": {
+    "DETAILS": "Details"
+  },
+  "CALCULATOR": {
+    "TITLE": "Smart Cost Calculator",
+    "DESC": "Select your site type, plan, and features to see an instant cost estimate.",
+    "STEP_SITE": "0. Select Site Type",
+    "STEP_PLAN": "1. Select Plan",
+    "STEP_ADDONS": "2. Optional Features",
+    "STEP_SUMMARY": "3. Request Summary",
+    "SUPPORT_LABEL": "Support Duration (months)",
+    "SEND_REQUEST": "Send Request via Email",
+    "TOMAN": "Toman"
+  },
+  "SERVICE_DATA": {
+    "DESIGN": {
+      "TITLE": "Custom Website Design",
+      "SHORT_DESC": "Fully custom and modern website design, tailored to your brand identity and business goals.",
+      "HERO_TITLE": "Custom Website Design",
+      "HERO_SUBTITLE": "Turn your idea into a professional, high-performing website that powerfully showcases your brand and converts visitors into customers.",
+      "FEATURES": [
+        { "TITLE": "Fully Custom Design", "DESC": "Every detail is carefully designed to be a precise reflection of your brand identity and business goals." },
+        { "TITLE": "Mobile-First Design", "DESC": "Flawless display on all devices; from mobile to desktop." },
+        { "TITLE": "SEO Optimized", "DESC": "Standard technical structure for better Google visibility and attracting new customers." },
+        { "TITLE": "High Speed & Performance", "DESC": "Fast page loading to retain users and reduce bounce rates." },
+        { "TITLE": "Easy Content Management", "DESC": "Simple admin panel for easy site updates without technical knowledge." },
+        { "TITLE": "Ongoing Support", "DESC": "Continuous support after launch to maintain site performance and security." }
+      ],
+      "PROCESS": [
+        { "STEP": "01", "TITLE": "Discovery Meeting", "DESC": "Thorough understanding of your business, goals, target audience, and design preferences." },
+        { "STEP": "02", "TITLE": "Wireframe Design", "DESC": "Page layout and user flow design for final approval." },
+        { "STEP": "03", "TITLE": "Final Visual Design", "DESC": "Creating visual designs with your colors, fonts, and brand identity." },
+        { "STEP": "04", "TITLE": "Development", "DESC": "Modern, clean, responsive coding with current standards." },
+        { "STEP": "05", "TITLE": "Testing & Launch", "DESC": "Complete performance testing across devices, then official site launch." }
+      ],
+      "FAQ_Q1": "How long does website design take?",
+      "FAQ_A1": "Usually between 4-6 weeks, depending on project complexity and feedback process.",
+      "FAQ_Q2": "Can I manage the site myself?",
+      "FAQ_A2": "Yes, the site comes with a simple admin panel and full training will be provided."
     },
-    "DASHBOARD": {
-      "PROFILE": {
-        "PROFILE": "Profile",
-        "DATEOFREGISTRATION": "Date of registration:",
-        "LASTLOGIN": "Last Login:",
-        "EDIT_PROFILE_BTN": "Edit Profile"
-      },
-      "WALLET": {
-        "WALLET": "Wallet",
-        "CURRENT_BALANCE": "Current inventory",
-        "INCREASE_BALANCE": "Credit increase",
-        "MANAGE_BTN": "Wallet management",
-        "REPORTS": "Reports",
-        "DEPOSIT": "Deposit",
-        "WITHDRAW": "Withdraw"
-      }
+    "REDESIGN": {
+      "TITLE": "Website Redesign",
+      "SHORT_DESC": "Transform your outdated website into a modern, fast, and high-performing platform.",
+      "HERO_TITLE": "Website Redesign Services",
+      "HERO_SUBTITLE": "Give your website a fresh start with a professional redesign that transforms user experience and performance.",
+      "FEATURES": [
+        { "TITLE": "Modern & Updated Design", "DESC": "Updating site appearance to match current trends and new brand identity." },
+        { "TITLE": "Improved User Experience", "DESC": "Optimizing user flow to increase engagement and conversion." },
+        { "TITLE": "SEO Preservation", "DESC": "Careful redirect management and page structure to maintain Google rankings." }
+      ],
+      "PROCESS": [
+        { "STEP": "01", "TITLE": "Current Site Analysis", "DESC": "Reviewing strengths and weaknesses for improvement planning." },
+        { "STEP": "02", "TITLE": "Strategy Development", "DESC": "Defining goals and execution path for the redesign." },
+        { "STEP": "03", "TITLE": "Design & Implementation", "DESC": "Building the new version with modern technologies." }
+      ]
     },
-    "APIPLATFORM": {
-      "TITLE": "Api Platform",
-      "TOKEN_TITLE": "Token Access",
-      "VISIT_REPORTS": "View reports",
-      "TOKENS": {
-        "RETURN": "Return",
-        "CREATE_TOKEN": "Add Token",
-        "EMPTY_MESSAGE": "No token has been created yet.",
-        "NEW_TOKEN_MODAL": {
-          "TITLE": "Create New Token",
-          "LABEL": "Token Name",
-          "PLACEHOLDER": "Enter your token name",
-          "BUTTON": "Create Token"
-        }
-      }
+    "ECOMMERCE": {
+      "TITLE": "E-commerce Setup",
+      "SHORT_DESC": "Design and launch a complete online store with payment processing and product management.",
+      "HERO_TITLE": "E-commerce Website Design",
+      "HERO_SUBTITLE": "Take your business online with a professional store and multiply your sales.",
+      "FEATURES": [
+        { "TITLE": "Product Management", "DESC": "Advanced categorization, filtering, and search for products." },
+        { "TITLE": "Secure Payment Gateway", "DESC": "Connection to trusted payment providers with full security." },
+        { "TITLE": "Order Management", "DESC": "Complete system for processing and tracking orders." }
+      ]
     },
-    "WALLET": {
-      "TITLE": "Increase the wallet",
-      "ATLEAST_DEPOSIT": "Minimum amount",
-      "Transfertoportal": "Transfer to the portal",
-      "Transactions": {
-        "TITLE": "Transactions"
-      }
+    "BRANDING": {
+      "TITLE": "Branding & UI/UX Design",
+      "SHORT_DESC": "Build a cohesive brand identity and professional user experience for your brand.",
+      "HERO_TITLE": "Branding & UI/UX Design Services",
+      "HERO_SUBTITLE": "Build a lasting identity and create an experience that stays in your audience's mind.",
+      "FEATURES": [
+        { "TITLE": "Logo Design", "DESC": "Creating a distinctive, professional logo that matches your brand personality." },
+        { "TITLE": "Brand Guidelines", "DESC": "Developing a complete guide for visual identity consistency." }
+      ]
+    },
+    "MAINTENANCE": {
+      "TITLE": "Website Maintenance & Support",
+      "SHORT_DESC": "Ensure security, updates, and stable performance of your website.",
+      "HERO_TITLE": "Website Maintenance & Support",
+      "HERO_SUBTITLE": "Focus on your business with peace of mind; we take care of your website.",
+      "FEATURES": [
+        { "TITLE": "Security Updates", "DESC": "Regular updates to prevent vulnerabilities." },
+        { "TITLE": "Fast Support", "DESC": "Quick response to issues and requests." }
+      ]
     }
   }
 }

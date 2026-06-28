@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 
 interface LangContextType {
   lang: string;
@@ -15,8 +16,11 @@ export function LangProvider({
   children: ReactNode;
   initialLang: string;
 }) {
+  const pathname = usePathname();
+  const lang = pathname.startsWith('/fa') ? 'fa' : initialLang;
+
   return (
-    <LangContext.Provider value={{ lang: initialLang }}>
+    <LangContext.Provider value={{ lang }}>
       {children}
     </LangContext.Provider>
   );

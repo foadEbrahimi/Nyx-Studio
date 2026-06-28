@@ -27,11 +27,10 @@ export function useTranslation() {
   }, [lang]);
 
   const t = useCallback(
-    (key: NestedKeyOf<MessagesType>): string => {
+    (key: string): any => {
       const keys = key.split('.');
       let result: any = messages;
 
-      // پیمایش در مسیر nested
       for (const k of keys) {
         if (result && typeof result === 'object' && k in result) {
           result = result[k];
@@ -39,20 +38,11 @@ export function useTranslation() {
           console.warn(
             `Missing translation key: "${key}" for language "${lang}"`,
           );
-          return key; // اگر پیدا نشد، خود کلید را برگردان
+          return key;
         }
       }
 
-      // اگر مقدار نهایی string باشد، برگردان
-      if (typeof result === 'string') {
-        return result;
-      }
-
-      // اگر مقدار نهایی string نبود
-      console.warn(
-        `Translation key "${key}" is not a string (type: ${typeof result})`,
-      );
-      return key;
+      return result;
     },
     [messages, lang],
   );

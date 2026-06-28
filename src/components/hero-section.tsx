@@ -1,6 +1,7 @@
 'use client';
 
 import { useLang } from '@/app/[locale]/_provider/LangContext';
+import { useTranslation } from '@/hooks/useTranslation';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Zap } from 'lucide-react';
 import Link from 'next/link';
@@ -8,6 +9,7 @@ import { useEffect, useState } from 'react';
 
 export function HeroSection() {
   const { lang } = useLang();
+  const t = useTranslation();
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function HeroSection() {
             }`}
           >
             <Zap className='size-4' />
-            <span>تیم کوچک، نتایج بزرگ</span>
+            <span>{t('HERO.BADGE')}</span>
           </div>
 
           {/* Title */}
@@ -37,9 +39,9 @@ export function HeroSection() {
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            ما وبسایت‌های مدرن می‌سازیم برای{' '}
+            {t('HERO.TITLE_1')}{' '}
             <span className='text-accent relative inline-block'>
-              کسب‌وکارهای محلی
+              {t('HERO.TITLE_2')}
               <span
                 className={`absolute -bottom-4 left-0 h-[3px] bg-accent/40 rounded-full transition-all duration-700 ${
                   isLoaded ? 'w-full' : 'w-0'
@@ -54,9 +56,7 @@ export function HeroSection() {
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            یک استارتاپ کوچک اما قدرتمند که به فروشگاه‌ها کمک می‌کند حضور آنلاین
-            خود را ارتقا دهند. با یک وبسایت سریع و حرفه‌ای، مشتریان بیشتری جذب
-            کنید.
+            {t('HERO.DESCRIPTION')}
           </p>
 
           {/* CTA */}
@@ -74,7 +74,7 @@ export function HeroSection() {
                 href={`/${lang}/contact`}
                 className='flex items-center font-semibold'
               >
-                دریافت مشاوره رایگان
+                {t('HERO.CTA')}
                 <ArrowRight className='ml-2 size-4 transition-transform duration-300 group-hover:translate-x-1' />
               </Link>
             </Button>
@@ -85,7 +85,7 @@ export function HeroSection() {
               asChild
               className='border-accent/30 hover:border-accent hover:bg-accent/5 transition-all duration-300'
             >
-              <Link href={`/${lang}/portfolio`}>مشاهده نمونه‌کارها</Link>
+              <Link href={`/${lang}/portfolio`}>{t('HERO.PORTFOLIO')}</Link>
             </Button>
           </div>
 
@@ -95,7 +95,7 @@ export function HeroSection() {
               isLoaded ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            تحویل سریع • قیمت مناسب • طراحی موبایل‌محور
+            {t('HERO.TRUST')}
           </div>
         </div>
       </div>
