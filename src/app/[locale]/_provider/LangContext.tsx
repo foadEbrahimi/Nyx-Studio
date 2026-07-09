@@ -29,7 +29,7 @@ export function LangProvider({
 export function useLang() {
   const context = useContext(LangContext);
   if (!context) {
-    throw new Error('useLang must be used within a LangProvider');
+    return { lang: 'en' };
   }
   return context;
 }

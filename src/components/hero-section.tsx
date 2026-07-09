@@ -71,7 +71,7 @@ export function HeroSection() {
               className='group bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-300'
             >
               <Link
-                href={`/contact`}
+                href={`/${lang}/contact`}
                 className='flex items-center font-semibold'
               >
                 {t('HERO.CTA')}

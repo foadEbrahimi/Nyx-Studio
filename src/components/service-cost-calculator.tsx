@@ -13,16 +13,16 @@ export function ServiceCostCalculator() {
   const t = useTranslation();
 
   const PLANS = [
-    { name: 'Standard', nameKey: 'standard', price: 15000000, desc: 'Suitable for simple and introductory websites' },
-    { name: 'Professional', nameKey: 'professional', price: 25000000, desc: 'For growing businesses' },
-    { name: 'Enterprise', nameKey: 'enterprise', price: 60000000, desc: 'Large and complex projects' },
+    { name: 'Standard', nameKey: 'standard', price: 499, desc: 'Suitable for simple and introductory websites' },
+    { name: 'Professional', nameKey: 'professional', price: 1299, desc: 'For growing businesses' },
+    { name: 'Enterprise', nameKey: 'enterprise', price: 2499, desc: 'Large and complex projects' },
   ];
 
   const ADDONS = [
-    { id: 'seo', label: 'SEO Optimization', price: 5000000 },
-    { id: 'chatbot', label: 'Smart Chatbot', price: 7000000 },
-    { id: 'pwa', label: 'Web App (PWA)', price: 3000000 },
-    { id: 'redesign', label: 'Website Redesign', price: 8000000 },
+    { id: 'seo', label: 'SEO Optimization', price: 199 },
+    { id: 'chatbot', label: 'Smart Chatbot', price: 299 },
+    { id: 'pwa', label: 'Web App (PWA)', price: 149 },
+    { id: 'redesign', label: 'Website Redesign', price: 399 },
   ];
 
   const SITE_TYPES = [
@@ -33,7 +33,7 @@ export function ServiceCostCalculator() {
     { label: 'Other', recommendedPlan: 'standard', recommendedAddons: [] },
   ];
 
-  const formatPrice = (price: number) => price.toLocaleString('en-US') + ' ' + t('CALCULATOR.TOMAN');
+  const formatPrice = (price: number) => '$' + price.toLocaleString('en-US');
 
   const [siteType, setSiteType] = useState('Real Estate');
   const [plan, setPlan] = useState('Standard');
@@ -58,7 +58,7 @@ export function ServiceCostCalculator() {
     [addons],
   );
 
-  const supportPrice = support * 1000000;
+  const supportPrice = support * 49; // $49/month for support
   const total = basePrice + addonsPrice + supportPrice;
 
   const toggleAddon = (id: string) =>

@@ -1,30 +1,15 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import { useLang } from '@/app/[locale]/_provider/LangContext';
 import en from '@/messages/en.json';
 import fa from '@/messages/fa.json';
 
-// Type برای پشتیبانی از nested keys
-type NestedKeyOf<T> = T extends object
-  ? {
-      [K in keyof T & (string | number)]: T[K] extends object
-        ? `${K}` | `${K}.${NestedKeyOf<T[K]>}`
-        : `${K}`;
-    }[keyof T & (string | number)]
-  : never;
-
-type MessagesType = typeof en;
+const messagesMap: Record<string, typeof en> = { en, fa };
 
 export function useTranslation() {
   const { lang } = useLang();
-  const [messages, setMessages] = useState<MessagesType>(
-    lang === 'fa' ? fa : en,
-  );
-
-  useEffect(() => {
-    setMessages(lang === 'fa' ? fa : en);
-  }, [lang]);
+  const messages = messagesMap[lang] || en;
 
   const t = useCallback(
     (key: string): any => {

@@ -71,22 +71,22 @@
     "CUSTOM": "Looking for a custom solution?",
     "CUSTOM_LINK": "Get a custom quote",
     "PLANS": [
-      { "NAME": "Starter", "PRICE": "$5,000,000 Toman", "DESCRIPTION": "Basic package for startups and new businesses.", "FEATURES": ["Single-page website", "Modern responsive design", "Simple contact form", "Basic SEO optimization", "1 revision", "Delivery in 3-5 days"], "POPULAR": false },
-      { "NAME": "Growth", "PRICE": "$12,000,000 Toman", "DESCRIPTION": "Ideal for businesses looking for credibility and visibility.", "FEATURES": ["Up to 5 custom pages", "Professional responsive UI", "Contact forms & integrations", "SEO optimization", "3 revisions", "Performance optimization", "Google Analytics setup", "Delivery in 7-10 days"], "POPULAR": true },
-      { "NAME": "Scale", "PRICE": "$23,000,000 Toman", "DESCRIPTION": "Advanced solution for brands ready for serious growth.", "FEATURES": ["Up to 10 custom pages", "Optional online store setup", "Advanced SEO package", "Unlimited revisions", "Booking or lead capture system", "Priority support", "Delivery in 14-18 days"], "POPULAR": false }
+      { "NAME": "Starter", "PRICE": "$499", "DESCRIPTION": "Basic package for startups and new businesses.", "FEATURES": ["Single-page website", "Modern responsive design", "Simple contact form", "Basic SEO optimization", "1 revision", "Delivery in 3-5 days"], "POPULAR": false },
+      { "NAME": "Growth", "PRICE": "$1,299", "DESCRIPTION": "Ideal for businesses looking for credibility and visibility.", "FEATURES": ["Up to 5 custom pages", "Professional responsive UI", "Contact forms & integrations", "SEO optimization", "3 revisions", "Performance optimization", "Google Analytics setup", "Delivery in 7-10 days"], "POPULAR": true },
+      { "NAME": "Scale", "PRICE": "$2,499", "DESCRIPTION": "Advanced solution for brands ready for serious growth.", "FEATURES": ["Up to 10 custom pages", "Optional online store setup", "Advanced SEO package", "Unlimited revisions", "Booking or lead capture system", "Priority support", "Delivery in 14-18 days"], "POPULAR": false }
     ]
   },
   "FAQ": {
     "TITLE": "Frequently Asked Questions",
     "DESCRIPTION": "Everything you need to know about working with us.",
     "ITEMS": [
-      { "QUESTION": "How much does website design cost?", "ANSWER": "Our packages start from 5,000,000 Toman for a single-page website and go up to 20,000,000 Toman for advanced websites with online stores. We can also offer custom pricing for larger projects. Each project includes a free design preview so you can see exactly what you'll get before ordering." },
+      { "QUESTION": "How much does website design cost?", "ANSWER": "Our packages start from $499 for a single-page website and go up to $2,499 for advanced websites with online stores. We can also offer custom pricing for larger projects. Each project includes a free design preview so you can see exactly what you'll get before ordering." },
       { "QUESTION": "How long does it take to build a website?", "ANSWER": "Most projects are completed within 2-3 weeks after design approval. Simple websites may be ready in 1 week, while more complex e-commerce sites may take 3-4 weeks. We'll provide an exact timeline after reviewing your needs." },
       { "QUESTION": "Do I need to prepare content and images myself?", "ANSWER": "You can provide your own content and images, or we can help you create them. Copywriting and stock photography services are also available as add-ons. For the free design preview, we use placeholder content so you can see the design and style." },
       { "QUESTION": "Will my website work on mobile devices?", "ANSWER": "All websites we build are fully responsive and mobile-first. This means your website will look great on all devices — phones, tablets, and desktops. Mobile optimization is essential for reaching today's customers." },
       { "QUESTION": "Can you work on my existing website?", "ANSWER": "Yes! We offer website redesign services and can transform your current website into a modern, professional platform. We can also migrate content from your old website to the new one." },
-      { "QUESTION": "What services do you provide after launch?", "ANSWER": "We offer monthly maintenance packages starting from 500,000 Toman that include security updates, content changes, performance monitoring, and technical support. You can also manage the website yourself, and we provide training and documentation." },
-      { "QUESTION": "Can you provide hosting as well?", "ANSWER": "We can set up your website hosting through trusted providers like Vercel or Netlify. Hosting is usually free for simple websites, and starts from 200,000 Toman per month for high-traffic sites. We'll recommend the best option based on your needs." },
+      { "QUESTION": "What services do you provide after launch?", "ANSWER": "We offer monthly maintenance packages starting from $49 that include security updates, content changes, performance monitoring, and technical support. You can also manage the website yourself, and we provide training and documentation." },
+      { "QUESTION": "Can you provide hosting as well?", "ANSWER": "We can set up your website hosting through trusted providers like Vercel or Netlify. Hosting is usually free for simple websites, and starts from $19 per month for high-traffic sites. We'll recommend the best option based on your needs." },
       { "QUESTION": "Can I update the website myself?", "ANSWER": "Depending on the platform your website is built on, you may be able to make simple changes yourself. For more control, we can build your website with a content management system (CMS) so you can edit text, images, and content without programming knowledge." }
     ]
   },
@@ -172,7 +172,7 @@
     "RESPONSE_TIME": "24 hours",
     "CONTACT_FAQ_TITLE": "Quick FAQ",
     "CONTACT_FAQ_Q1": "How much does website design cost?",
-    "CONTACT_FAQ_A1": "Our packages start from 10,000,000 Toman for a basic website. Contact us for custom pricing.",
+    "CONTACT_FAQ_A1": "Our packages start from $499 for a basic website. Contact us for custom pricing.",
     "CONTACT_FAQ_Q2": "How long does it take?",
     "CONTACT_FAQ_A2": "Most projects are completed within 2-3 weeks after approval.",
     "CONTACT_FAQ_Q3": "Do I need to provide content?",
@@ -236,7 +236,7 @@
     "STEP_SUMMARY": "3. Request Summary",
     "SUPPORT_LABEL": "Support Duration (months)",
     "SEND_REQUEST": "Send Request via Email",
-    "TOMAN": "Toman"
+    "TOMAN": "USD"
   },
   "SERVICE_DATA": {
     "DESIGN": {

@@ -41,8 +41,8 @@
 }
 
 @theme inline {
-  --font-Artin: var(--font-Artin);
-  --font-Aviny2: var(--font-Aviny2);
+  --font-Rokh: var(--font-Rokh);
+  --font-Space: var(--font-Space);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -88,6 +88,15 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Language-based font switching */
+[dir="ltr"], [dir="ltr"] * {
+  font-family: var(--font-Space), system-ui, sans-serif;
+}
+
+[dir="rtl"], [dir="rtl"] * {
+  font-family: var(--font-Rokh), system-ui, sans-serif;
 }
 
 html {
