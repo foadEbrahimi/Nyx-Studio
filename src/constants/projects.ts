@@ -1,70 +1,30 @@
 export const projects = [
   {
     id: 1,
-    nameKey: 'Bakery',
+    nameKey: 'furniture shop',
     categoryKey: 'Food & Beverage',
-    descriptionKey: 'A warm, inviting online presence for a neighborhood bakery with an online menu and product gallery.',
-    image: 'https://placehold.co/600x400/1a1a2e/e94560?text=Bakery+Website',
+    descriptionKey:
+      'A warm, inviting online presence for a neighborhood bakery with an online menu and product gallery.',
+    image: '/portfolio/project/shop.avif',
     url: '#',
   },
   {
     id: 2,
-    nameKey: 'AutoCare',
+    nameKey: 'AirPlan reservation',
     categoryKey: 'Automotive',
-    descriptionKey: 'A professional website with online booking system for a local auto repair shop.',
-    image: 'https://placehold.co/600x400/1a1a2e/0f3460?text=Auto+Care+Site',
+    descriptionKey:
+      'A professional website with online booking system for a local auto repair shop.',
+    image: '/portfolio/project/airplan.avif',
     url: '#',
   },
-  {
-    id: 3,
-    nameKey: 'UrbanStyle',
-    categoryKey: 'E-commerce',
-    descriptionKey: 'A modern e-commerce platform for a clothing boutique with product filtering and wishlists.',
-    image: 'https://placehold.co/600x400/1a1a2e/16213e?text=Urban+Style+Store',
-    url: '#',
-  },
-  {
-    id: 4,
-    nameKey: 'GreenLeaf',
-    categoryKey: 'Health & Wellness',
-    descriptionKey: 'A calming wellness center website with class schedules, instructor profiles, and online registration.',
-    image: 'https://placehold.co/600x400/1a1a2e/533483?text=Green+Leaf+Wellness',
-    url: '#',
-  },
+
   {
     id: 5,
     nameKey: 'PetPals',
     categoryKey: 'Pet Services',
-    descriptionKey: 'A playful pet grooming and boarding service website with online booking and pet profiles.',
-    image: 'https://placehold.co/600x400/1a1a2e/e94560?text=Pet+Pals+Grooming',
+    descriptionKey:
+      'A playful pet grooming and boarding service website with online booking and pet profiles.',
+    image: '/portfolio/project/petshop.avif',
     url: '#',
-  },
-  {
-    id: 6,
-    nameKey: 'CraftBrew',
-    categoryKey: 'Food & Beverage',
-    descriptionKey: 'A craft brewery website with beer catalog, taproom events, and brewery tour booking.',
-    image: 'https://placehold.co/600x400/1a1a2e/0f3460?text=Craft+Brew+Brewery',
-  },
-  {
-    id: 7,
-    nameKey: 'FitZone',
-    categoryKey: 'Health & Wellness',
-    descriptionKey: 'A gym and fitness center website with class schedules, trainer bios, and membership plans.',
-    image: 'https://placehold.co/600x400/1a1a2e/16213e?text=Fit+Zone+Gym',
-  },
-  {
-    id: 8,
-    nameKey: 'PawPrint',
-    categoryKey: 'Logo Design',
-    descriptionKey: 'Brand identity for a premium pet care service, focusing on warmth, trust, and modern aesthetics.',
-    image: 'https://placehold.co/600x400/1a1a2e/533483?text=Paw+Print+Logo',
-  },
-  {
-    id: 9,
-    nameKey: 'SwiftCode',
-    categoryKey: 'Logo Design',
-    descriptionKey: 'Tech brand identity for a software consultancy, focusing on innovation, speed, and reliability.',
-    image: 'https://placehold.co/600x400/1a1a2e/e94560?text=Swift+Code+Logo',
   },
 ];

@@ -18,12 +18,12 @@ export function StatsSection() {
     },
     {
       value: t('STATS.DELIVERY'),
-      label: 'Delivery Time',
+      label: t('STATS.DELIVERY_LABEL'),
       description: t('STATS.DELIVERY_DESC'),
     },
     {
       value: t('STATS.GROWTH'),
-      label: 'Customer Growth',
+      label: t('STATS.GROWTH_LABEL'),
       description: t('STATS.GROWTH_DESC'),
     },
   ];

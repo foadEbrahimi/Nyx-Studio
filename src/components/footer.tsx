@@ -26,7 +26,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className='border-t border-border bg-card rtl'>
+    <footer className='border-t border-border bg-card'>
       <div className='mx-auto max-w-7xl px-6 py-12 lg:px-8'>
         <div className='grid grid-cols-1 gap-8 lg:grid-cols-4'>
           <div className='lg:col-span-2'>
@@ -100,11 +100,7 @@ export function Footer() {
             className='group inline-flex items-center gap-2 text-xs font-medium text-gray-400 transition-all hover:text-primary dark:text-gray-500 dark:hover:text-primary'
           >
             <span className='h-px w-4 bg-linear-to-r from-transparent to-gray-300 transition-all group-hover:w-8 group-hover:to-primary dark:to-gray-600 dark:group-hover:to-primary' />
-            <span>
-              {lang === 'fa'
-                ? 'طراحی و توسعه توسط فؤاد ابراهیمی'
-                : 'Design and development by Foad Ebrahimi'}
-            </span>
+            <span>{t('FOOTER.DESIGNER_CREDIT')}</span>
             <span className='h-px w-4 bg-linear-to-l from-transparent to-gray-300 transition-all group-hover:w-8 group-hover:to-primary dark:to-gray-600 dark:group-hover:to-primary' />
           </a>
         </div>

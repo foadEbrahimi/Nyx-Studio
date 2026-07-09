@@ -1,7 +1,6 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
 
 import { CTASection } from '@/components/cta-section';
 import { Footer } from '@/components/footer';
@@ -23,9 +22,13 @@ function ProjectCard({
     threshold: 0.1,
   });
   const t = useTranslation();
-  const name = t(`PORTFOLIO.PROJECTS.${project.nameKey}.NAME`) || project.nameKey;
-  const category = t(`PORTFOLIO.PROJECTS.${project.nameKey}.CATEGORY`) || project.categoryKey;
-  const description = t(`PORTFOLIO.PROJECTS.${project.nameKey}.DESCRIPTION`) || project.descriptionKey;
+  const name =
+    t(`PORTFOLIO.PROJECTS.${project.nameKey}.NAME`) || project.nameKey;
+  const category =
+    t(`PORTFOLIO.PROJECTS.${project.nameKey}.CATEGORY`) || project.categoryKey;
+  const description =
+    t(`PORTFOLIO.PROJECTS.${project.nameKey}.DESCRIPTION`) ||
+    project.descriptionKey;
 
   return (
     <div
@@ -88,9 +91,13 @@ function LogoProjectCard({
     threshold: 0.1,
   });
   const t = useTranslation();
-  const name = t(`PORTFOLIO.PROJECTS.${project.nameKey}.NAME`) || project.nameKey;
-  const category = t(`PORTFOLIO.PROJECTS.${project.nameKey}.CATEGORY`) || project.categoryKey;
-  const description = t(`PORTFOLIO.PROJECTS.${project.nameKey}.DESCRIPTION`) || project.descriptionKey;
+  const name =
+    t(`PORTFOLIO.PROJECTS.${project.nameKey}.NAME`) || project.nameKey;
+  const category =
+    t(`PORTFOLIO.PROJECTS.${project.nameKey}.CATEGORY`) || project.categoryKey;
+  const description =
+    t(`PORTFOLIO.PROJECTS.${project.nameKey}.DESCRIPTION`) ||
+    project.descriptionKey;
 
   return (
     <div
@@ -136,30 +143,6 @@ export default function PortfolioPage() {
   const { ref: heroRef, isVisible: heroVisible } =
     useScrollAnimation<HTMLElement>({ threshold: 0.3 });
 
-  const allLabel = t('PORTFOLIO.ALL');
-  const [selectedCategory, setSelectedCategory] = useState<string>(allLabel);
-
-  const categories = useMemo(() => {
-    const catKeys = ['Food & Beverage', 'Automotive', 'E-commerce', 'Health & Wellness', 'Pet Services', 'Logo Design'];
-    const translated = catKeys.map(k => t(`PORTFOLIO.CATEGORIES.${k}`) || k);
-    return [allLabel, ...translated];
-  }, [allLabel, t]);
-
-  const catKeyMap = useMemo(() => {
-    const catKeys = ['Food & Beverage', 'Automotive', 'E-commerce', 'Health & Wellness', 'Pet Services', 'Logo Design'];
-    const map: Record<string, string> = {};
-    catKeys.forEach(k => {
-      map[t(`PORTFOLIO.CATEGORIES.${k}`) || k] = k;
-    });
-    return map;
-  }, [t]);
-
-  const filteredProjects = useMemo(() => {
-    if (selectedCategory === allLabel) return projects;
-    const rawKey = catKeyMap[selectedCategory] || selectedCategory;
-    return projects.filter(p => p.categoryKey === rawKey);
-  }, [selectedCategory, allLabel, catKeyMap]);
-
   return (
     <div className='min-h-screen bg-background'>
       <Header />
@@ -183,53 +166,25 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        <section className='pb-12'>
-          <div className='mx-auto max-w-7xl px-6 lg:px-8'>
-            <div className='flex flex-wrap gap-3 justify-center lg:justify-start'>
-              {categories.map(category => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-5 py-2 rounded-full cursor-pointer text-sm font-medium transition-all duration-300 ${
-                    selectedCategory === category
-                      ? 'bg-accent text-accent-foreground shadow-lg shadow-accent/30'
-                      : 'bg-card border border-border/50 text-foreground hover:border-accent/30 hover:bg-card/80'
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className='pb-20 lg:pb-32'>
           <div className='mx-auto max-w-7xl px-6 lg:px-8'>
-            {filteredProjects.length > 0 ? (
-              <div className='grid gap-8 lg:grid-cols-3'>
-                {filteredProjects.map((project, index) =>
-                  project.categoryKey === 'Logo Design' ? (
-                    <LogoProjectCard
-                      key={project.id}
-                      project={project}
-                      index={index}
-                    />
-                  ) : (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      index={index}
-                    />
-                  ),
-                )}
-              </div>
-            ) : (
-              <div className='text-center py-12'>
-                <p className='text-muted-foreground text-lg'>
-                  {t('PORTFOLIO.NO_PROJECTS')}
-                </p>
-              </div>
-            )}
+            <div className='grid gap-8 lg:grid-cols-3'>
+              {projects.map((project, index) =>
+                project.categoryKey === 'Logo Design' ? (
+                  <LogoProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                  />
+                ) : (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                  />
+                ),
+              )}
+            </div>
           </div>
         </section>
 

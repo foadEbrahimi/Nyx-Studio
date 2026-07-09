@@ -13,24 +13,24 @@ export function ServiceCostCalculator() {
   const t = useTranslation();
 
   const PLANS = [
-    { name: 'Standard', nameKey: 'standard', price: 499, desc: 'Suitable for simple and introductory websites' },
-    { name: 'Professional', nameKey: 'professional', price: 1299, desc: 'For growing businesses' },
-    { name: 'Enterprise', nameKey: 'enterprise', price: 2499, desc: 'Large and complex projects' },
+    { name: t('CALCULATOR.PLANS.STANDARD.NAME'), nameKey: 'standard', price: 499, desc: t('CALCULATOR.PLANS.STANDARD.DESC') },
+    { name: t('CALCULATOR.PLANS.PROFESSIONAL.NAME'), nameKey: 'professional', price: 1299, desc: t('CALCULATOR.PLANS.PROFESSIONAL.DESC') },
+    { name: t('CALCULATOR.PLANS.ENTERPRISE.NAME'), nameKey: 'enterprise', price: 2499, desc: t('CALCULATOR.PLANS.ENTERPRISE.DESC') },
   ];
 
   const ADDONS = [
-    { id: 'seo', label: 'SEO Optimization', price: 199 },
-    { id: 'chatbot', label: 'Smart Chatbot', price: 299 },
-    { id: 'pwa', label: 'Web App (PWA)', price: 149 },
-    { id: 'redesign', label: 'Website Redesign', price: 399 },
+    { id: 'seo', label: t('CALCULATOR.ADDONS.SEO'), price: 199 },
+    { id: 'chatbot', label: t('CALCULATOR.ADDONS.CHATBOT'), price: 299 },
+    { id: 'pwa', label: t('CALCULATOR.ADDONS.PWA'), price: 149 },
+    { id: 'redesign', label: t('CALCULATOR.ADDONS.REDESIGN'), price: 399 },
   ];
 
   const SITE_TYPES = [
-    { label: 'Real Estate', recommendedPlan: 'professional', recommendedAddons: ['seo'] },
-    { label: 'Online Store', recommendedPlan: 'enterprise', recommendedAddons: ['seo', 'pwa'] },
-    { label: 'Blog / Content Site', recommendedPlan: 'standard', recommendedAddons: ['seo'] },
-    { label: 'Personal Portfolio', recommendedPlan: 'standard', recommendedAddons: [] },
-    { label: 'Other', recommendedPlan: 'standard', recommendedAddons: [] },
+    { label: t('CALCULATOR.SITE_TYPES.REAL_ESTATE'), recommendedPlan: 'professional', recommendedAddons: ['seo'] },
+    { label: t('CALCULATOR.SITE_TYPES.ONLINE_STORE'), recommendedPlan: 'enterprise', recommendedAddons: ['seo', 'pwa'] },
+    { label: t('CALCULATOR.SITE_TYPES.BLOG'), recommendedPlan: 'standard', recommendedAddons: ['seo'] },
+    { label: t('CALCULATOR.SITE_TYPES.PORTFOLIO'), recommendedPlan: 'standard', recommendedAddons: [] },
+    { label: t('CALCULATOR.SITE_TYPES.OTHER'), recommendedPlan: 'standard', recommendedAddons: [] },
   ];
 
   const formatPrice = (price: number) => '$' + price.toLocaleString('en-US');

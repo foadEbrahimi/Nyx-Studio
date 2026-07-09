@@ -30,8 +30,10 @@
     "SATISFACTION_DESC": "Happy clients",
     "DELIVERY": "2 Weeks",
     "DELIVERY_DESC": "Average delivery time",
+    "DELIVERY_LABEL": "Delivery Time",
     "GROWTH": "3x",
-    "GROWTH_DESC": "Customer increase"
+    "GROWTH_DESC": "Customer increase",
+    "GROWTH_LABEL": "Customer Growth"
   },
   "BEFORE_AFTER": {
     "TITLE": "Real results for real businesses",
@@ -193,15 +195,14 @@
       "Logo Design": "Logo Design"
     },
     "PROJECTS": {
-      "Bakery": { "NAME": "Bakery", "CATEGORY": "Food & Beverage", "DESCRIPTION": "A warm, inviting online presence for a neighborhood bakery with an online menu and product gallery." },
-      "AutoCare": { "NAME": "AutoCare", "CATEGORY": "Automotive", "DESCRIPTION": "A professional website with online booking system for a local auto repair shop." },
-      "UrbanStyle": { "NAME": "UrbanStyle", "CATEGORY": "E-commerce", "DESCRIPTION": "A modern e-commerce platform for a clothing boutique with product filtering and wishlists." },
-      "GreenLeaf": { "NAME": "GreenLeaf", "CATEGORY": "Health & Wellness", "DESCRIPTION": "A calming wellness center website with class schedules, instructor profiles, and online registration." },
+      "furniture shop": { "NAME": "Furniture Shop", "CATEGORY": "Food & Beverage", "DESCRIPTION": "A warm, inviting online presence for a neighborhood bakery with an online menu and product gallery." },
+      "AirPlan reservation": { "NAME": "AirPlan Reservation", "CATEGORY": "Automotive", "DESCRIPTION": "A professional website with online booking system for a local auto repair shop." },
       "PetPals": { "NAME": "PetPals", "CATEGORY": "Pet Services", "DESCRIPTION": "A playful pet grooming and boarding service website with online booking and pet profiles." },
-      "CraftBrew": { "NAME": "CraftBrew", "CATEGORY": "Food & Beverage", "DESCRIPTION": "A craft brewery website with beer catalog, taproom events, and brewery tour booking." },
-      "FitZone": { "NAME": "FitZone", "CATEGORY": "Health & Wellness", "DESCRIPTION": "A gym and fitness center website with class schedules, trainer bios, and membership plans." },
-      "PawPrint": { "NAME": "PawPrint", "CATEGORY": "Logo Design", "DESCRIPTION": "Brand identity for a premium pet care service, focusing on warmth, trust, and modern aesthetics." },
-      "SwiftCode": { "NAME": "SwiftCode", "CATEGORY": "Logo Design", "DESCRIPTION": "Tech brand identity for a software consultancy, focusing on innovation, speed, and reliability." }
+      "Agency": { "NAME": "Agency", "CATEGORY": "E-commerce", "DESCRIPTION": "A modern e-commerce platform for a clothing boutique with product filtering and wishlists." },
+      "AloneCity": { "NAME": "Alone City", "CATEGORY": "Logo Design", "DESCRIPTION": "A minimalist logo for an urban architecture firm, capturing the essence of modern city living." },
+      "Cludy": { "NAME": "Cludy", "CATEGORY": "Logo Design", "DESCRIPTION": "A cloud-inspired brand identity for a SaaS company, emphasizing innovation and scalability." },
+      "Deactive": { "NAME": "Deactive", "CATEGORY": "Logo Design", "DESCRIPTION": "A sleek, modern logo for a tech startup focused on power management and energy efficiency." },
+      "DetailHouse": { "NAME": "Detail House", "CATEGORY": "Logo Design", "DESCRIPTION": "A professional brand identity for a home detailing service, emphasizing precision and quality." }
     }
   },
   "SERVICES_PAGE": {
@@ -236,7 +237,26 @@
     "STEP_SUMMARY": "3. Request Summary",
     "SUPPORT_LABEL": "Support Duration (months)",
     "SEND_REQUEST": "Send Request via Email",
-    "TOMAN": "USD"
+    "TOMAN": "USD",
+    "PLANS": {
+      "STANDARD": { "NAME": "Standard", "DESC": "Suitable for simple and introductory websites" },
+      "PROFESSIONAL": { "NAME": "Professional", "DESC": "For growing businesses" },
+      "ENTERPRISE": { "NAME": "Enterprise", "DESC": "Large and complex projects" }
+    },
+    "ADDONS": {
+      "SEO": "SEO Optimization",
+      "CHATBOT": "Smart Chatbot",
+      "PWA": "Web App (PWA)",
+      "REDESIGN": "Website Redesign"
+    },
+    "SITE_TYPES": {
+      "REAL_ESTATE": "Real Estate",
+      "ONLINE_STORE": "Online Store",
+      "BLOG": "Blog / Content Site",
+      "PORTFOLIO": "Personal Portfolio",
+      "OTHER": "Other"
+    },
+    "DESIGNER_CREDIT": "Design and development by Foad Ebrahimi"
   },
   "SERVICE_DATA": {
     "DESIGN": {
