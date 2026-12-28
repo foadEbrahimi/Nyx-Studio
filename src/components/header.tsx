@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
-import logo from '../../public/logo4.png';
+import logo from '../../public/logo.png';
 import { useLang } from '@/app/[locale]/_provider/LangContext';
 import { useTranslation } from '@/hooks/useTranslation';
 import { LanguageSwitcher } from '@/components/language-switcher';
