@@ -9,8 +9,6 @@
     "build": "opennextjs-cloudflare build",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
-}
-
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
